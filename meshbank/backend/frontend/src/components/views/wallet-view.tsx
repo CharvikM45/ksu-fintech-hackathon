@@ -59,57 +59,52 @@ export const WalletView: React.FC<WalletViewProps> = ({ onBack }) => {
  <div className="max-w-2xl mx-auto px-6 py-12 animate-fade-up">
  <button 
  onClick={onBack}
- className="group flex items-center gap-3 text-white/60 font-semibold text-xs text-muted-foreground mb-12 hover:text-white transition-all"
+ className="group flex items-center gap-3 font-semibold text-xs mb-8 transition-all hover:text-[#0D7A6F]"
+ style={{ color: 'var(--text-secondary)' }}
  >
- <div className="size-8 rounded-full border border-white/5 flex items-center justify-center group-hover:border-white/20 transition-all">
+ <div className="size-8 rounded-full border flex items-center justify-center transition-all" style={{ borderColor: 'var(--border-warm)' }}>
  <ChevronLeft className="size-4" />
  </div>
  Back to Dashboard
  </button>
 
  <div className="glass-card rounded-2xl p-10 relative overflow-hidden">
- {/* Glow Effect */}
- <div className="absolute top-0 right-0 w-64 h-64 bg-white/5 blur-[100px] pointer-events-none" />
-
- <div className="flex items-center justify-between mb-12">
+ <div className="flex items-center justify-between mb-10">
  <div className="flex items-center gap-5">
- <div className="mocha-gradient text-white p-4 rounded-2xl shadow-lg">
- <Wallet size={32} strokeWidth={2} />
+ <div className="mocha-gradient text-white p-4 rounded-2xl shadow-teal">
+ <Wallet size={32} strokeWidth={1.8} />
  </div>
  <div className="space-y-1">
- <h1 className="text-4xl font-semibold tracking-tight text-white leading-none">My Wallet</h1>
- <p className="text-xs text-muted-foreground font-semibold text-white/40">Secure Node Ledger v1.2</p>
+ <h1 className="text-3xl font-display font-extrabold tracking-tight leading-none" style={{ color: 'var(--text-primary)' }}>My Wallet</h1>
+ <p className="text-xs font-bold uppercase tracking-wider" style={{ color: 'var(--text-muted)' }}>Secure Node Ledger v1.2</p>
  </div>
  </div>
  <div className="hidden md:block">
- <div className="flex items-center gap-2 bg-white/5 px-4 py-2 rounded-full border border-white/5">
- <ShieldCheck size={14} className="text-white/60" />
- <span className="text-xs text-muted-foreground font-semibold text-white/50">Verified Node</span>
+ <div className="flex items-center gap-2 px-4 py-2 rounded-full border" style={{ background: 'rgba(13,122,111,0.06)', borderColor: 'var(--border-warm)' }}>
+ <ShieldCheck size={14} style={{ color: 'var(--accent-primary)' }} />
+ <span className="text-xs font-semibold" style={{ color: 'var(--accent-primary)' }}>Verified Node</span>
  </div>
  </div>
  </div>
 
- <div className="bg-[#1a1715] rounded-2xl p-10 border border-white/5 flex flex-col items-center text-center relative group">
- <div className="absolute top-4 left-4">
- <Zap size={14} className="text-white/20 group-hover:text-white/50 transition-colors" />
- </div>
- <span className="text-xs text-muted-foreground font-semibold text-white/40 mb-4">Available Liquidity</span>
- <h2 className="text-6xl font-semibold tracking-tight text-white">
+ <div className="rounded-2xl p-8 border flex flex-col items-center text-center relative" style={{ background: 'var(--bg-primary)', borderColor: 'var(--border-warm)' }}>
+ <span className="text-xs font-bold uppercase tracking-wider mb-2" style={{ color: 'var(--text-muted)' }}>Available Liquidity</span>
+ <h2 className="text-5xl font-display font-extrabold tracking-tight" style={{ color: 'var(--text-primary)' }}>
  {formatCurrency(user.balance)}
  </h2>
  </div>
 
- <div className="mt-12 space-y-6">
+ <div className="mt-10 space-y-6">
  <div className="flex items-center justify-between px-2">
- <h3 className="text-xs font-semibold text-white/60 flex items-center gap-2">
+ <h3 className="text-xs font-semibold flex items-center gap-2" style={{ color: 'var(--text-secondary)' }}>
  Inject Capital
  </h3>
- <span className="text-xs text-muted-foreground font-bold text-white/40 ">Instant Settlement</span>
+ <span className="text-xs font-bold" style={{ color: 'var(--text-muted)' }}>Instant Settlement</span>
  </div>
  
  <form onSubmit={handleDeposit} className="space-y-6">
  <div className="relative group">
- <span className="absolute left-6 top-1/2 -translate-y-1/2 font-semibold text-3xl text-white/20 group-focus-within:text-white/50 transition-colors">$</span>
+ <span className="absolute left-6 top-1/2 -translate-y-1/2 font-semibold text-2xl" style={{ color: 'var(--text-muted)' }}>$</span>
  <input
  type="number"
  value={depositAmount}
@@ -118,12 +113,13 @@ export const WalletView: React.FC<WalletViewProps> = ({ onBack }) => {
  step="0.01"
  min="0.01"
  required
- className="w-full bg-white/[0.03] border border-white/10 rounded-2xl pl-12 pr-8 py-8 text-4xl font-semibold focus:border-primary/30 outline-none transition-all placeholder:text-white/5 focus:bg-white/[0.05]"
+ className="w-full border rounded-2xl pl-12 pr-8 py-6 text-3xl font-display font-bold outline-none transition-all focus:border-[#0D7A6F]"
+ style={{ background: 'var(--bg-primary)', borderColor: 'var(--border-warm)', color: 'var(--text-primary)' }}
  />
  </div>
 
  {success && (
- <div className="bg-green-500/10 border border-green-500/20 text-green-500 p-6 rounded-2xl text-xs text-muted-foreground font-semibold text-center animate-fade-up">
+ <div className="bg-[#1A9E73]/10 border border-[#1A9E73]/20 text-[#1A9E73] p-5 rounded-2xl text-xs font-semibold text-center animate-fade-up">
  {success}
  </div>
  )}
@@ -131,27 +127,27 @@ export const WalletView: React.FC<WalletViewProps> = ({ onBack }) => {
  <Button 
  type="submit" 
  disabled={isProcessing}
- className="w-full py-10 text-xl font-semibold bg-primary text-secondary rounded-2xl shadow-2xl hover:shadow-glow-cream transition-all active:scale-[0.98]"
+ className="w-full py-7 text-lg font-semibold rounded-full shadow-teal active:scale-[0.98]"
  >
  {isProcessing ? 'Synchronizing...' : 'Initialize Deposit'}
  </Button>
  </form>
  </div>
 
- <div className="mt-10 pt-10 border-t border-white/5 grid grid-cols-2 gap-4">
- <div className="flex flex-col gap-2 p-4 bg-white/[0.02] rounded-2xl border border-white/5">
+ <div className="mt-8 pt-8 border-t grid grid-cols-2 gap-4" style={{ borderColor: 'var(--border-warm)' }}>
+ <div className="flex flex-col gap-1 p-4 rounded-2xl border" style={{ background: 'var(--bg-primary)', borderColor: 'var(--border-warm)' }}>
  <div className="flex items-center gap-2">
- <CreditCard size={14} className="text-white/50" />
- <span className="text-xs text-muted-foreground font-semibold text-white/60">Network Status</span>
+ <CreditCard size={14} style={{ color: 'var(--text-muted)' }} />
+ <span className="text-xs font-semibold" style={{ color: 'var(--text-secondary)' }}>Network Status</span>
  </div>
- <p className="text-xs text-muted-foreground font-bold text-white ">Autonomous Sync Enabled</p>
+ <p className="text-xs font-bold" style={{ color: 'var(--text-primary)' }}>Autonomous Sync Enabled</p>
  </div>
- <div className="flex flex-col gap-2 p-4 bg-white/[0.02] rounded-2xl border border-white/5">
+ <div className="flex flex-col gap-1 p-4 rounded-2xl border" style={{ background: 'var(--bg-primary)', borderColor: 'var(--border-warm)' }}>
  <div className="flex items-center gap-2">
- <ArrowUpRight size={14} className="text-white/50" />
- <span className="text-xs text-muted-foreground font-semibold text-white/60">Total Volume</span>
+ <ArrowUpRight size={14} style={{ color: 'var(--text-muted)' }} />
+ <span className="text-xs font-semibold" style={{ color: 'var(--text-secondary)' }}>Total Volume</span>
  </div>
- <p className="text-xs text-muted-foreground font-bold text-white ">Processing Tier: Alpha</p>
+ <p className="text-xs font-bold" style={{ color: 'var(--text-primary)' }}>Processing Tier: Alpha</p>
  </div>
  </div>
  </div>

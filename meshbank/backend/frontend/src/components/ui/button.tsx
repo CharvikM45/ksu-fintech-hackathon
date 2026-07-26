@@ -4,21 +4,21 @@ import { cva, type VariantProps } from "class-variance-authority"
 import { cn } from "@/lib/utils"
 
 const buttonVariants = cva(
- "inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 border border-white/10 border-transparent active:translate-y-[2px] active:translate-x-[2px] active:shadow-none",
+ "inline-flex items-center justify-center whitespace-nowrap rounded-full text-sm font-semibold ring-offset-background transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 active:scale-[0.98]",
  {
  variants: {
  variant: {
- default: "bg-primary text-white-foreground border-primary shadow-xl hover:bg-primary/95",
- destructive: "bg-destructive text-destructive-foreground hover:bg-destructive/90 shadow-xl",
- outline: "border-primary bg-background hover:bg-accent hover:text-accent-foreground shadow-xl",
- secondary: "bg-secondary text-secondary-foreground border-primary shadow-xl hover:bg-secondary/80",
- ghost: "hover:bg-accent hover:text-accent-foreground border-transparent active:border-primary",
- link: "text-white underline-offset-4 hover:underline border-none shadow-none",
+ default: "bg-[#0D7A6F] text-white shadow-teal hover:bg-[#0A6159] hover:shadow-teal-hover hover:-translate-y-[1px]",
+ destructive: "bg-destructive text-destructive-foreground hover:bg-destructive/90 shadow-warm",
+ outline: "border border-[#DDD9D2] bg-transparent text-[#1A1A18] hover:border-[#0D7A6F] hover:text-[#0D7A6F] hover:bg-[rgba(13,122,111,0.04)]",
+ secondary: "bg-[#F4F1EC] text-[#1A1A18] border border-[#DDD9D2] shadow-warm hover:bg-[#EDE9E3]",
+ ghost: "hover:bg-[rgba(13,122,111,0.04)] hover:text-[#0D7A6F] text-[#6B6860]",
+ link: "text-[#0D7A6F] underline-offset-4 hover:underline shadow-none",
  },
  size: {
- default: "h-10 px-4 py-2",
- sm: "h-9 rounded-md px-3",
- lg: "h-12 rounded-md px-8 text-base",
+ default: "h-10 px-5 py-2",
+ sm: "h-9 px-4",
+ lg: "h-12 px-8 text-base",
  icon: "h-10 w-10",
  },
  },

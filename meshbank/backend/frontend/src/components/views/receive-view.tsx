@@ -48,11 +48,11 @@ export const ReceiveView: React.FC<ReceiveViewProps> = ({ onBack }) => {
  };
 
  const drawFinderPattern = (x: number, y: number) => {
- ctx.fillStyle = '#4A3A32'; // Mocha Primary
+ ctx.fillStyle = '#0D7A6F'; // Bankify Teal
  ctx.fillRect(x, y, 7 * moduleSize, 7 * moduleSize);
- ctx.fillStyle = '#EADFD4'; // Cream
+ ctx.fillStyle = '#FAFAF8'; // Bankify Surface
  ctx.fillRect(x + moduleSize, y + moduleSize, 5 * moduleSize, 5 * moduleSize);
- ctx.fillStyle = '#4A3A32'; // Mocha Primary
+ ctx.fillStyle = '#0D7A6F'; // Bankify Teal
  ctx.fillRect(x + 2 * moduleSize, y + 2 * moduleSize, 3 * moduleSize, 3 * moduleSize);
  };
 
@@ -66,14 +66,14 @@ export const ReceiveView: React.FC<ReceiveViewProps> = ({ onBack }) => {
  const hash = hashString(data);
  const bits = generateBits(hash, moduleCount * moduleCount);
 
- ctx.fillStyle = '#EADFD4'; // Cream background for QR
+ ctx.fillStyle = '#FAFAF8'; // Surface background for QR
  ctx.fillRect(0, 0, size, size);
 
  drawFinderPattern(0, 0);
  drawFinderPattern((moduleCount - 7) * moduleSize, 0);
  drawFinderPattern(0, (moduleCount - 7) * moduleSize);
 
- ctx.fillStyle = '#4A3A32'; // Mocha Primary
+ ctx.fillStyle = '#0D7A6F'; // Teal
  for (let row = 0; row < moduleCount; row++) {
  for (let col = 0; col < moduleCount; col++) {
  if (isFinderArea(row, col)) continue;
@@ -88,10 +88,10 @@ export const ReceiveView: React.FC<ReceiveViewProps> = ({ onBack }) => {
  const centerX = (moduleCount / 2 - 2.5) * moduleSize;
  const centerY = (moduleCount / 2 - 2.5) * moduleSize;
  const logoSize = 5 * moduleSize;
- ctx.fillStyle = '#EADFD4';
+ ctx.fillStyle = '#FAFAF8';
  ctx.fillRect(centerX, centerY, logoSize, logoSize);
- ctx.fillStyle = '#4A3A32';
- ctx.font = `black ${logoSize * 0.5}px sans-serif`;
+ ctx.fillStyle = '#0D7A6F';
+ ctx.font = `bold ${logoSize * 0.45}px Syne, sans-serif`;
  ctx.textAlign = 'center';
  ctx.textBaseline = 'middle';
  ctx.fillText('MB', centerX + logoSize/2, centerY + logoSize/2);
@@ -103,62 +103,58 @@ export const ReceiveView: React.FC<ReceiveViewProps> = ({ onBack }) => {
  <div className="max-w-2xl mx-auto px-6 py-12 animate-fade-up text-center">
  <button 
  onClick={onBack}
- className="group flex items-center gap-3 text-white/60 font-semibold text-xs text-muted-foreground mb-12 hover:text-white transition-all mx-auto md:mx-0"
+ className="group flex items-center gap-3 font-semibold text-xs mb-8 transition-all hover:text-[#0D7A6F] mx-auto md:mx-0"
+ style={{ color: 'var(--text-secondary)' }}
  >
- <div className="size-8 rounded-full border border-white/5 flex items-center justify-center group-hover:border-white/20 transition-all">
+ <div className="size-8 rounded-full border flex items-center justify-center transition-all" style={{ borderColor: 'var(--border-warm)' }}>
  <ChevronLeft className="size-4" />
  </div>
  Back to Dashboard
  </button>
 
- <div className="glass-card rounded-2xl p-12 relative overflow-hidden">
- <div className="absolute top-0 inset-x-0 h-64 bg-white/5 blur-[100px] pointer-events-none" />
-
- <div className="space-y-2 mb-12">
- <h1 className="text-4xl font-semibold tracking-tight text-white">Receive Assets</h1>
- <p className="text-xs text-muted-foreground font-semibold text-white/40">Public Node Address v1.2</p>
+ <div className="glass-card rounded-2xl p-10 relative overflow-hidden">
+ <div className="space-y-1 mb-8">
+ <h1 className="text-3xl font-display font-extrabold tracking-tight" style={{ color: 'var(--text-primary)' }}>Receive Assets</h1>
+ <p className="text-xs font-bold uppercase tracking-wider" style={{ color: 'var(--text-muted)' }}>Public Node Address v1.2</p>
  </div>
 
- <div className="relative group mx-auto w-fit mb-12">
- <div className="absolute -inset-8 bg-white/10 rounded-2xl blur-3xl group-hover:bg-white/10 transition-all duration-700" />
- <div className="relative bg-primary p-1 rounded-2xl shadow-2xl group-hover:scale-[1.02] transition-transform duration-500">
- <div className="bg-[#EADFD4] p-8 rounded-2xl">
- <canvas ref={canvasRef} className="size-48 md:size-64 mix-blend-multiply opacity-90" />
+ <div className="relative group mx-auto w-fit mb-8">
+ <div className="relative p-2 rounded-2xl shadow-warm border" style={{ background: 'var(--bg-surface)', borderColor: 'var(--border-warm)' }}>
+ <div className="p-6 rounded-2xl" style={{ background: 'var(--bg-surface)' }}>
+ <canvas ref={canvasRef} className="size-48 md:size-56" />
  </div>
  </div>
- <div className="absolute -bottom-4 -right-4 size-12 mocha-gradient text-white rounded-2xl flex items-center justify-center shadow-lg animate-bounce duration-[3000ms]">
- <QrCode size={20} />
+ <div className="absolute -bottom-3 -right-3 size-10 mocha-gradient text-white rounded-2xl flex items-center justify-center shadow-teal">
+ <QrCode size={18} />
  </div>
  </div>
 
- <div className="space-y-1 mb-12">
- <p className="text-2xl font-semibold tracking-tight text-white">{user.name}</p>
- <p className="text-xs text-muted-foreground font-mono font-bold text-white/50 break-all max-w-[280px] mx-auto opacity-60">
+ <div className="space-y-1 mb-8">
+ <p className="text-2xl font-display font-bold tracking-tight" style={{ color: 'var(--text-primary)' }}>{user.name}</p>
+ <p className="text-xs font-mono font-bold break-all max-w-[280px] mx-auto opacity-70" style={{ color: 'var(--text-muted)' }}>
  {user.id}
  </p>
  </div>
 
  <div className="grid grid-cols-2 gap-4">
- <button className="flex items-center justify-center gap-3 p-6 bg-white/[0.03] border border-white/10 rounded-2xl font-semibold text-xs text-muted-foreground text-white/70 hover:text-white hover:bg-white/[0.08] transition-all group">
- <Download className="size-4 group-hover:translate-y-0.5 transition-transform" /> Save Node Card
+ <button className="flex items-center justify-center gap-2 p-4 border rounded-full font-semibold text-xs transition-all hover:border-[#0D7A6F] hover:text-[#0D7A6F]" style={{ borderColor: 'var(--border-warm)', color: 'var(--text-primary)' }}>
+ <Download className="size-4" /> Save Node Card
  </button>
- <button className="flex items-center justify-center gap-3 p-6 bg-white/[0.03] border border-white/10 rounded-2xl font-semibold text-xs text-muted-foreground text-white/70 hover:text-white hover:bg-white/[0.08] transition-all group">
- <Share2 className="size-4 group-hover:scale-110 transition-transform" /> Broadcast Link
+ <button className="flex items-center justify-center gap-2 p-4 border rounded-full font-semibold text-xs transition-all hover:border-[#0D7A6F] hover:text-[#0D7A6F]" style={{ borderColor: 'var(--border-warm)', color: 'var(--text-primary)' }}>
+ <Share2 className="size-4" /> Broadcast Link
  </button>
  </div>
 
- <div className="mt-12 p-6 bg-white/5 rounded-2xl flex items-center gap-5 text-left border border-white/5 relative overflow-hidden">
- <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-primary/20 to-transparent" />
- <div className="size-12 bg-white/10 rounded-xl flex items-center justify-center shrink-0">
- <Shield className="size-6 text-white/60" />
+ <div className="mt-8 p-5 rounded-2xl flex items-center gap-4 text-left border" style={{ background: 'var(--bg-primary)', borderColor: 'var(--border-warm)' }}>
+ <div className="size-10 rounded-xl flex items-center justify-center shrink-0" style={{ background: 'rgba(13,122,111,0.08)' }}>
+ <Shield className="size-5 text-[#0D7A6F]" />
  </div>
- <div className="space-y-1">
- <p className="text-xs text-muted-foreground font-semibold text-white/70">Peer Discovery Mode</p>
- <p className="text-xs text-muted-foreground font-bold text-white/50 leading-relaxed r">
- This QR code contains your unique node parameters. Scan to initialize a zero-knowledge transaction.
+ <div className="space-y-0.5">
+ <p className="text-xs font-bold" style={{ color: 'var(--text-primary)' }}>Peer Discovery Mode</p>
+ <p className="text-xs leading-relaxed" style={{ color: 'var(--text-muted)' }}>
+ Scan to initialize a zero-knowledge transaction over local mesh.
  </p>
  </div>
- <Zap size={14} className="absolute bottom-4 right-4 text-white/20" />
  </div>
  </div>
  </div>

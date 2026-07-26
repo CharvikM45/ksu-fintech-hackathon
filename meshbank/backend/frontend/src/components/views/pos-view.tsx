@@ -144,45 +144,42 @@ export const POSView: React.FC<{ onBack: () => void }> = ({ onBack }) => {
  return (
  <div className="max-w-md mx-auto px-6 py-24 text-center space-y-12 animate-fade-up">
  <div className="relative mx-auto w-32 h-32">
- <div className="absolute inset-0 bg-green-500/20 blur-3xl animate-pulse" />
- <div className="relative size-full glass-card border-green-500/30 flex items-center justify-center rounded-2xl shadow-lg">
- <CheckCircle className="size-16 text-green-500" strokeWidth={1} />
+ <div className="relative size-full glass-card border-[#1A9E73]/30 flex items-center justify-center rounded-2xl shadow-warm">
+ <CheckCircle className="size-16 text-[#1A9E73]" strokeWidth={1.5} />
  </div>
  </div>
  
  <div className="space-y-3">
- <h2 className="text-4xl font-semibold tracking-tight text-white">Funds Secured</h2>
- <p className="text-xs text-muted-foreground font-semibold text-white/40">Terminal Session Finalized</p>
+ <h2 className="text-4xl font-display font-extrabold tracking-tight" style={{ color: 'var(--text-primary)' }}>Funds Secured</h2>
+ <p className="text-xs font-bold uppercase tracking-wider" style={{ color: 'var(--text-muted)' }}>Terminal Session Finalized</p>
  </div>
 
- <div className="glass-card p-10 rounded-2xl text-left space-y-8 relative overflow-hidden">
- <div className="absolute top-0 right-0 w-32 h-32 bg-white/5 blur-3xl" />
- 
- <div className="flex justify-between items-end border-b border-white/5 pb-6">
+ <div className="glass-card p-8 rounded-2xl text-left space-y-6 relative overflow-hidden">
+ <div className="flex justify-between items-end border-b pb-6" style={{ borderColor: 'var(--border-warm)' }}>
  <div>
- <span className="text-xs text-muted-foreground font-semibold text-white/50">Settlement Amount</span>
- <p className="text-5xl font-semibold tracking-tight text-white">${success.amount.toFixed(2)}</p>
+ <span className="text-xs font-semibold" style={{ color: 'var(--text-muted)' }}>Settlement Amount</span>
+ <p className="text-4xl font-display font-extrabold tracking-tight" style={{ color: 'var(--text-primary)' }}>${success.amount.toFixed(2)}</p>
  </div>
  <div className="text-right">
- <span className="text-xs text-muted-foreground font-semibold text-white/50">Auth ID</span>
- <p className="font-mono text-xs text-muted-foreground font-bold text-white/60">#{success.id.slice(-8).toUpperCase()}</p>
+ <span className="text-xs font-semibold" style={{ color: 'var(--text-muted)' }}>Auth ID</span>
+ <p className="font-mono text-xs font-bold" style={{ color: 'var(--text-secondary)' }}>#{success.id.slice(-8).toUpperCase()}</p>
  </div>
  </div>
 
- <div className="grid grid-cols-2 gap-6">
+ <div className="grid grid-cols-2 gap-4">
  <div className="space-y-1">
- <span className="text-xs text-muted-foreground font-semibold text-white/40">Node Status</span>
- <p className="text-xs text-muted-foreground font-bold text-green-500 ">Broadcasted</p>
+ <span className="text-xs font-semibold" style={{ color: 'var(--text-muted)' }}>Node Status</span>
+ <p className="text-xs font-bold text-[#1A9E73]">Broadcasted</p>
  </div>
  <div className="text-right space-y-1">
- <span className="text-xs text-muted-foreground font-semibold text-white/40">Protocol</span>
- <p className="text-xs text-muted-foreground font-bold text-white ">MB-v1.2</p>
+ <span className="text-xs font-semibold" style={{ color: 'var(--text-muted)' }}>Protocol</span>
+ <p className="text-xs font-bold" style={{ color: 'var(--text-primary)' }}>MB-v1.2</p>
  </div>
  </div>
  </div>
 
  <Button 
- className="w-full py-10 text-xl font-semibold bg-primary text-secondary rounded-2xl shadow-2xl hover:shadow-glow-cream transition-all" 
+ className="w-full py-7 text-lg font-semibold rounded-full shadow-teal" 
  onClick={() => { setSuccess(null); setAmount('0'); setNote(''); }}
  >
  New Sale
@@ -195,29 +192,30 @@ export const POSView: React.FC<{ onBack: () => void }> = ({ onBack }) => {
  <div className="max-w-5xl mx-auto px-6 py-12 animate-fade-up">
  <button 
  onClick={onBack}
- className="group flex items-center gap-3 text-white/60 font-semibold text-xs text-muted-foreground mb-12 hover:text-white transition-all"
+ className="group flex items-center gap-3 font-semibold text-xs mb-8 transition-all hover:text-[#0D7A6F]"
+ style={{ color: 'var(--text-secondary)' }}
  >
- <div className="size-8 rounded-full border border-white/5 flex items-center justify-center group-hover:border-white/20 transition-all">
+ <div className="size-8 rounded-full border flex items-center justify-center transition-all" style={{ borderColor: 'var(--border-warm)' }}>
  <ChevronLeft className="size-4" />
  </div>
  Back to Dashboard
  </button>
 
- <div className="flex flex-col md:flex-row md:items-end justify-between gap-8 mb-16">
- <div className="space-y-2">
- <div className="flex items-center gap-3 text-white/50">
+ <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+ <div className="space-y-1">
+ <div className="flex items-center gap-2" style={{ color: 'var(--accent-primary)' }}>
  <TerminalIcon size={16} />
- <span className="text-xs text-muted-foreground font-semibold ">Node Settlement Terminal</span>
+ <span className="text-xs font-bold uppercase tracking-wider">Node Settlement Terminal</span>
  </div>
- <h1 className="text-6xl font-semibold tracking-tight text-white">POS Terminal</h1>
- <p className="text-xs text-muted-foreground font-semibold text-white/40">Merchant Mode • Autonomous Sync v1.2</p>
+ <h1 className="text-4xl md:text-5xl font-display font-extrabold tracking-tight" style={{ color: 'var(--text-primary)' }}>POS Terminal</h1>
+ <p className="text-xs font-semibold" style={{ color: 'var(--text-muted)' }}>Merchant Mode • Autonomous Sync v1.2</p>
  </div>
 
- <div className="flex items-center gap-4 bg-white/[0.03] px-6 py-3 rounded-2xl border border-white/5">
- <span className="text-xs text-muted-foreground font-semibold text-white/60">Broadcasting Status</span>
+ <div className="flex items-center gap-3 px-5 py-2.5 rounded-full border glass-card">
+ <span className="text-xs font-semibold" style={{ color: 'var(--text-muted)' }}>Status:</span>
  <div className="flex items-center gap-2">
- <div className={`size-2 rounded-full ${isOnline ? 'bg-green-500 shadow-xl' : 'bg-red-500'}`} />
- <span className={`text-xs text-muted-foreground font-semibold ${isOnline ? 'text-green-500' : 'text-red-500'}`}>
+ <div className={`size-2 rounded-full ${isOnline ? 'bg-[#1A9E73]' : 'bg-red-500'}`} />
+ <span className={`text-xs font-bold ${isOnline ? 'text-[#1A9E73]' : 'text-red-500'}`}>
  {isOnline ? 'Mesh Online' : 'Local Only'}
  </span>
  </div>
@@ -225,48 +223,46 @@ export const POSView: React.FC<{ onBack: () => void }> = ({ onBack }) => {
  </div>
 
  {!isVendor ? (
- <div className="glass-card rounded-2xl p-24 text-center max-w-3xl mx-auto relative overflow-hidden group">
- <div className="absolute inset-0 bg-white/5 blur-[100px] -z-10 opacity-0 group-hover:opacity-100 transition-opacity duration-1000" />
- <div className="size-32 mocha-gradient text-white p-8 rounded-2xl shadow-lg mx-auto mb-10 transform group-hover:scale-110 transition-transform duration-700">
- <Store size={64} strokeWidth={1.5} />
+ <div className="glass-card rounded-3xl p-16 text-center max-w-2xl mx-auto relative overflow-hidden">
+ <div className="size-24 mocha-gradient text-white p-6 rounded-3xl shadow-teal mx-auto mb-8 flex items-center justify-center">
+ <Store size={48} strokeWidth={1.8} />
  </div>
- <div className="space-y-4 mb-12">
- <h2 className="text-4xl font-semibold tracking-tight text-white">Execute Merchant Protocol</h2>
- <p className="text-sm font-bold text-white/50 leading-relaxed max-w-md mx-auto ">
- Provision your node for high-throughput commercial settlement. Enable real-time inventory and peer discovery infrastructure.
+ <div className="space-y-3 mb-8">
+ <h2 className="text-3xl font-display font-extrabold tracking-tight" style={{ color: 'var(--text-primary)' }}>Execute Merchant Protocol</h2>
+ <p className="text-xs font-semibold leading-relaxed max-w-md mx-auto" style={{ color: 'var(--text-muted)' }}>
+ Provision your node for high-throughput commercial settlement. Enable real-time POS payments and peer discovery infrastructure.
  </p>
  </div>
  <Button 
  onClick={handleToggleVendor} 
  disabled={isProcessing} 
- className="py-10 px-12 text-xl font-semibold bg-primary text-secondary rounded-2xl shadow-2xl hover:shadow-glow-cream transition-all active:scale-95"
+ className="py-7 px-10 text-base font-semibold rounded-full shadow-teal"
  >
  Initialize Merchant Node
  </Button>
  </div>
  ) : (
- <div className="grid lg:grid-cols-[1fr_380px] gap-12">
- <div className="glass-card rounded-2xl p-10 relative overflow-hidden flex flex-col">
- <div className="absolute top-0 left-0 w-64 h-64 bg-white/5 blur-[100px] pointer-events-none" />
+ <div className="grid lg:grid-cols-[1fr_360px] gap-8">
+ <div className="glass-card rounded-3xl p-8 relative overflow-hidden flex flex-col">
  
- <div className="bg-[#1a1715] rounded-2xl p-10 border border-white/5 mb-10 text-right relative group shadow-inner">
- <div className="absolute left-8 top-1/2 -translate-y-1/2 font-semibold text-5xl text-white/5 group-focus-within:text-white/40 transition-all">$</div>
- <div className="text-8xl font-semibold tracking-tight text-white text-glow-mocha leading-none">
+ <div className="rounded-2xl p-8 border mb-8 text-right relative shadow-inner" style={{ background: 'var(--bg-dark)', borderColor: 'var(--border-dark)' }}>
+ <div className="absolute left-6 top-1/2 -translate-y-1/2 font-display font-bold text-4xl text-white/20">$</div>
+ <div className="text-6xl md:text-7xl font-display font-extrabold tracking-tight text-white leading-none">
  {amount}
  </div>
- <div className="mt-6 flex justify-end gap-3 items-center">
+ <div className="mt-4 flex justify-end gap-2 items-center">
  <Tag size={14} className="text-white/40" />
  <input 
  type="text" 
  placeholder="SETTLEMENT NOTE..." 
  value={note}
  onChange={(e) => setNote(e.target.value)}
- className="bg-transparent border-none text-right text-xs text-muted-foreground font-semibold text-white/60 focus:text-white focus:outline-none placeholder:text-white/5 w-full"
+ className="bg-transparent border-none text-right text-xs font-semibold text-white/70 focus:text-white focus:outline-none placeholder:text-white/30 w-full"
  />
  </div>
  </div>
 
- <div className="grid grid-cols-3 gap-4 mb-10 flex-1">
+ <div className="grid grid-cols-3 gap-3 mb-8 flex-1">
  {[1, 2, 3, 4, 5, 6, 7, 8, 9, '.', 0, 'C'].map((val) => (
  <button
  key={val}
@@ -275,22 +271,20 @@ export const POSView: React.FC<{ onBack: () => void }> = ({ onBack }) => {
  else if (val === '.') handleDecimal();
  else handleNumber(val.toString());
  }}
- className={`flex items-center justify-center p-8 rounded-2xl text-3xl font-semibold transition-all group relative overflow-hidden ${
+ className={`flex items-center justify-center p-6 rounded-2xl text-2xl font-display font-bold transition-all border ${
  val === 'C' 
- ? 'bg-white/5 text-white/40 hover:bg-red-500/10 hover:text-red-500' 
- : 'bg-white/[0.03] text-white/60 hover:bg-white/[0.08] hover:text-white border border-white/5 active:bg-primary active:text-secondary'
+ ? 'bg-red-500/10 text-red-500 hover:bg-red-500/20' 
+ : 'hover:border-[#0D7A6F] active:scale-95'
  }`}
+ style={{ background: val === 'C' ? undefined : 'var(--bg-primary)', borderColor: 'var(--border-warm)', color: val === 'C' ? undefined : 'var(--text-primary)' }}
  >
- <span className="relative z-10">{val}</span>
- {val !== 'C' && (
- <div className="absolute inset-x-0 bottom-0 h-1 bg-primary/0 group-hover:bg-white/10 transition-all" />
- )}
+ <span>{val}</span>
  </button>
  ))}
  </div>
 
  {error && (
- <div className="bg-destructive/10 border border-destructive/20 text-destructive p-6 rounded-2xl text-xs text-muted-foreground font-semibold text-center mb-8 animate-shake">
+ <div className="bg-destructive/10 border border-destructive/20 text-destructive p-4 rounded-2xl text-xs font-semibold text-center mb-6">
  {error}
  </div>
  )}
@@ -298,80 +292,68 @@ export const POSView: React.FC<{ onBack: () => void }> = ({ onBack }) => {
  <Button 
  onClick={handleCharge}
  disabled={isProcessing || parseFloat(amount) <= 0}
- className="w-full py-12 text-2xl font-semibold bg-primary text-secondary rounded-2xl shadow-2xl hover:shadow-glow-cream transition-all group overflow-hidden relative"
+ className="w-full py-8 text-xl font-display font-bold rounded-full shadow-teal group"
  >
- <span className={isProcessing ? 'opacity-0' : 'opacity-100 flex items-center justify-center gap-4'}>
  {isProcessing ? 'Synchronizing...' : (
- <>
- Execute Settlement <Zap className="size-6 animate-pulse" />
- </>
- )}
+ <span className="flex items-center justify-center gap-3">
+ Execute Settlement <Zap className="size-5 animate-pulse" />
  </span>
- {isProcessing && (
- <div className="absolute inset-0 flex items-center justify-center">
- <div className="size-8 border border-white/10 border-secondary/20 border-t-secondary rounded-full animate-spin" />
- </div>
  )}
  </Button>
  </div>
 
- <div className="space-y-8">
- <div className="grid grid-cols-2 gap-4">
+ <div className="space-y-6">
+ <div className="grid grid-cols-2 gap-3">
  {[
- { label: 'Cumulative Revenue', value: stats.totalRevenue, icon: TrendingUp, color: 'text-white' },
- { label: 'Settlement Count', value: stats.totalTxns, icon: TerminalIcon, color: 'text-white/70' },
- { label: 'Cycle Yield', value: stats.todayRevenue, icon: Zap, color: 'text-green-500' },
- { label: 'Peer Contacts', value: stats.todaySales, icon: Users, color: 'text-white/60' },
+ { label: 'Cumulative Revenue', value: stats.totalRevenue, icon: TrendingUp, color: 'text-[#0D7A6F]' },
+ { label: 'Settlement Count', value: stats.totalTxns, icon: TerminalIcon, color: 'text-[#D4972A]' },
+ { label: 'Cycle Yield', value: stats.todayRevenue, icon: Zap, color: 'text-[#1A9E73]' },
+ { label: 'Peer Contacts', value: stats.todaySales, icon: Users, color: 'text-[#0D7A6F]' },
  ].map((stat, i) => (
- <div key={i} className="glass-card p-6 rounded-2xl border border-white/5 hover:bg-white/[0.05] transition-all">
- <div className={`p-2 rounded-lg bg-white/5 w-fit mb-4 ${stat.color}`}>
+ <div key={i} className="glass-card p-5 rounded-2xl border">
+ <div className={`p-2 rounded-lg bg-[rgba(13,122,111,0.06)] w-fit mb-3 ${stat.color}`}>
  <stat.icon size={16} />
  </div>
- <p className="text-2xl font-semibold tracking-tight text-white">
+ <p className="text-xl font-display font-bold tracking-tight" style={{ color: 'var(--text-primary)' }}>
  {typeof stat.value === 'number' && i !== 1 && i !== 3 ? `$${stat.value.toLocaleString()}` : stat.value}
  </p>
- <p className="text-xs text-muted-foreground font-semibold text-white/40 mt-1">{stat.label}</p>
+ <p className="text-xs font-semibold mt-1" style={{ color: 'var(--text-muted)' }}>{stat.label}</p>
  </div>
  ))}
  </div>
 
- <div className="glass-card p-10 rounded-2xl relative overflow-hidden bg-primary shadow-2xl">
- <div className="relative z-10 space-y-6">
- <div className="flex items-center gap-4">
- <div className="size-12 bg-secondary/10 border border-secondary/20 rounded-2xl flex items-center justify-center text-secondary">
+ <div className="glass-card p-8 rounded-2xl relative overflow-hidden" style={{ background: 'var(--accent-primary)', color: '#fff' }}>
+ <div className="relative z-10 space-y-4">
+ <div className="flex items-center gap-3">
  <ShieldCheck size={24} />
+ <h3 className="text-lg font-display font-bold">Node Config</h3>
  </div>
- <h3 className="text-xl font-semibold text-secondary tracking-tight text-glow-cream">Node Config</h3>
- </div>
- <div className="space-y-3">
- <div className="flex justify-between items-center text-xs text-muted-foreground font-semibold text-secondary/40">
+ <div className="space-y-2 text-xs opacity-90">
+ <div className="flex justify-between items-center">
  <span>Merchant Identity</span>
- <span className="text-secondary/70">Verified Protocol</span>
+ <span className="font-bold">Verified Protocol</span>
  </div>
- <div className="flex justify-between items-center text-xs text-muted-foreground font-semibold text-secondary/40">
+ <div className="flex justify-between items-center">
  <span>Edge Mesh Mode</span>
- <span className="text-secondary/70">Autonomous</span>
+ <span className="font-bold">Autonomous</span>
  </div>
  </div>
  <Button 
- className="w-full bg-secondary text-white font-semibold text-xs text-muted-foreground py-8 rounded-2xl hover:bg-secondary/90 transition-all border-none"
+ className="w-full bg-white text-[#0D7A6F] font-semibold text-xs py-5 rounded-full hover:bg-white/90 border-none shadow-none mt-2"
  onClick={handleToggleVendor}
  >
  Deactivate Terminal
  </Button>
  </div>
- <TerminalIcon className="absolute -right-12 -bottom-12 size-64 opacity-5 -rotate-12 text-secondary" />
  </div>
 
- <div className="p-8 glass-card rounded-2xl border-dashed border-white/10 opacity-60">
- <div className="flex items-center gap-3 mb-4">
- <div className="size-8 rounded-lg bg-white/5 flex items-center justify-center">
- <Tag className="size-4 text-white/60" />
+ <div className="p-6 glass-card rounded-2xl border-dashed">
+ <div className="flex items-center gap-2 mb-2" style={{ color: 'var(--accent-primary)' }}>
+ <Tag className="size-4" />
+ <span className="text-xs font-bold uppercase tracking-wider">Tax Compliance</span>
  </div>
- <span className="text-xs text-muted-foreground font-semibold text-white/50">Tax Compliance</span>
- </div>
- <p className="text-xs text-muted-foreground font-bold text-white/40 leading-relaxed r">
- Settlements processed in offline mode will automatically reconcile when the node re-enters mesh range.
+ <p className="text-xs leading-relaxed" style={{ color: 'var(--text-muted)' }}>
+ Offline settlements automatically reconcile when node re-enters mesh range.
  </p>
  </div>
  </div>

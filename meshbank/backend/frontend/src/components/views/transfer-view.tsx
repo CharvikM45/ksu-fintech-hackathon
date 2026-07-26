@@ -69,40 +69,37 @@ export const TransferView: React.FC<TransferViewProps> = ({ onBack }) => {
  return (
  <div className="max-w-md mx-auto px-6 py-24 text-center space-y-12 animate-fade-up">
  <div className="relative mx-auto w-32 h-32">
- <div className="absolute inset-0 bg-green-500/20 blur-3xl animate-pulse" />
- <div className="relative size-full glass-card border-green-500/30 flex items-center justify-center rounded-2xl shadow-lg">
- <CheckCircle className="size-16 text-green-500" strokeWidth={1} />
+ <div className="relative size-full glass-card border-[#1A9E73]/30 flex items-center justify-center rounded-2xl shadow-warm">
+ <CheckCircle className="size-16 text-[#1A9E73]" strokeWidth={1.5} />
  </div>
  </div>
  
  <div className="space-y-3">
- <h2 className="text-4xl font-semibold tracking-tight text-white">Protocol Executed</h2>
- <p className="text-xs text-muted-foreground font-semibold text-white/40">Cryptographic Handshake Successful</p>
+ <h2 className="text-4xl font-display font-extrabold tracking-tight" style={{ color: 'var(--text-primary)' }}>Protocol Executed</h2>
+ <p className="text-xs font-bold uppercase tracking-wider" style={{ color: 'var(--text-muted)' }}>Cryptographic Handshake Successful</p>
  </div>
 
  <div className="glass-card p-8 rounded-2xl text-left space-y-6 relative overflow-hidden">
- <div className="absolute top-0 right-0 w-32 h-32 bg-white/5 blur-3xl" />
- 
- <div className="flex justify-between items-end border-b border-white/5 pb-4">
+ <div className="flex justify-between items-end border-b pb-4" style={{ borderColor: 'var(--border-warm)' }}>
  <div className="space-y-1">
- <span className="text-xs text-muted-foreground font-semibold text-white/50">Recipient Node</span>
- <p className="font-semibold text-sm tracking-tight text-white">{success.receiver}</p>
+ <span className="text-xs font-semibold" style={{ color: 'var(--text-muted)' }}>Recipient Node</span>
+ <p className="font-semibold text-sm tracking-tight" style={{ color: 'var(--text-primary)' }}>{success.receiver}</p>
  </div>
  <div className="text-right">
- <span className="text-xs text-muted-foreground font-semibold text-white/50">Settlement</span>
- <p className="text-2xl font-semibold tracking-tight text-green-500">-${success.amount.toFixed(2)}</p>
+ <span className="text-xs font-semibold" style={{ color: 'var(--text-muted)' }}>Settlement</span>
+ <p className="text-2xl font-display font-bold tracking-tight text-[#1A9E73]">-${success.amount.toFixed(2)}</p>
  </div>
  </div>
 
  <div className="grid grid-cols-2 gap-4">
  <div className="space-y-1">
- <span className="text-xs text-muted-foreground font-semibold text-white/40">Network Hash</span>
- <p className="font-mono text-xs text-muted-foreground font-bold text-white/60 truncate">{success.id}</p>
+ <span className="text-xs font-semibold" style={{ color: 'var(--text-muted)' }}>Network Hash</span>
+ <p className="font-mono text-xs font-bold truncate" style={{ color: 'var(--text-secondary)' }}>{success.id}</p>
  </div>
  <div className="text-right space-y-1">
- <span className="text-xs text-muted-foreground font-semibold text-white/40">Status</span>
+ <span className="text-xs font-semibold" style={{ color: 'var(--text-muted)' }}>Status</span>
  <div className="flex justify-end">
- <span className="bg-green-500/10 text-green-500 px-2 py-0.5 rounded text-xs text-muted-foreground font-semibold border border-green-500/20">
+ <span className="bg-[#1A9E73]/10 text-[#1A9E73] px-2 py-0.5 rounded text-xs font-semibold border border-[#1A9E73]/20">
  {success.status}
  </span>
  </div>
@@ -111,7 +108,7 @@ export const TransferView: React.FC<TransferViewProps> = ({ onBack }) => {
  </div>
 
  <Button 
- className="w-full py-10 text-xl font-semibold bg-primary text-secondary rounded-2xl shadow-2xl hover:shadow-glow-cream transition-all" 
+ className="w-full py-7 text-lg font-semibold rounded-full shadow-teal" 
  onClick={onBack}
  >
  Return to Terminal
@@ -124,32 +121,31 @@ export const TransferView: React.FC<TransferViewProps> = ({ onBack }) => {
  <div className="max-w-2xl mx-auto px-6 py-12 animate-fade-up">
  <button 
  onClick={onBack}
- className="group flex items-center gap-3 text-white/60 font-semibold text-xs text-muted-foreground mb-12 hover:text-white transition-all"
+ className="group flex items-center gap-3 font-semibold text-xs mb-8 transition-all hover:text-[#0D7A6F]"
+ style={{ color: 'var(--text-secondary)' }}
  >
- <div className="size-8 rounded-full border border-white/5 flex items-center justify-center group-hover:border-white/20 transition-all">
+ <div className="size-8 rounded-full border flex items-center justify-center transition-all" style={{ borderColor: 'var(--border-warm)' }}>
  <ChevronLeft className="size-4" />
  </div>
  Back to Dashboard
  </button>
 
  <div className="glass-card rounded-2xl p-10 relative overflow-hidden">
- <div className="absolute top-0 left-0 w-64 h-64 bg-white/5 blur-[100px] pointer-events-none" />
-
- <div className="flex items-center gap-5 mb-12">
- <div className="mocha-gradient text-white p-4 rounded-2xl shadow-lg">
- <Send size={32} strokeWidth={2} />
+ <div className="flex items-center gap-5 mb-10">
+ <div className="mocha-gradient text-white p-4 rounded-2xl shadow-teal">
+ <Send size={32} strokeWidth={1.8} />
  </div>
  <div className="space-y-1">
- <h1 className="text-4xl font-semibold tracking-tight text-white leading-none">P2P Transfer</h1>
- <p className="text-xs text-muted-foreground font-semibold text-white/40">Direct Cryptographic Exchange</p>
+ <h1 className="text-3xl font-display font-extrabold tracking-tight leading-none" style={{ color: 'var(--text-primary)' }}>P2P Transfer</h1>
+ <p className="text-xs font-bold uppercase tracking-wider" style={{ color: 'var(--text-muted)' }}>Direct Cryptographic Exchange</p>
  </div>
  </div>
 
- <form onSubmit={handleTransfer} className="space-y-8">
- <div className="grid md:grid-cols-2 gap-8">
- <div className="space-y-3">
- <label className="text-xs text-muted-foreground font-semibold text-white/60 ml-1 flex items-center gap-2">
- <Phone size={12} className="opacity-40" /> Peer Identity
+ <form onSubmit={handleTransfer} className="space-y-6">
+ <div className="grid md:grid-cols-2 gap-6">
+ <div className="space-y-2">
+ <label className="text-xs font-semibold ml-1 flex items-center gap-2" style={{ color: 'var(--text-secondary)' }}>
+ <Phone size={12} style={{ color: 'var(--text-muted)' }} /> Peer Identity
  </label>
  <input
  type="tel"
@@ -157,13 +153,14 @@ export const TransferView: React.FC<TransferViewProps> = ({ onBack }) => {
  onChange={(e) => setRecipientPhone(e.target.value)}
  placeholder="000-000-0000"
  required
- className="w-full bg-white/[0.03] border border-white/5 rounded-2xl px-6 py-5 font-bold focus:border-primary/30 outline-none transition-all placeholder:text-white/20 shadow-inner"
+ className="w-full border rounded-2xl px-5 py-4 font-semibold outline-none transition-all placeholder:text-[#9E9B96] text-sm focus:border-[#0D7A6F]"
+ style={{ background: 'var(--bg-primary)', borderColor: 'var(--border-warm)', color: 'var(--text-primary)' }}
  />
  </div>
 
- <div className="space-y-3">
- <label className="text-xs text-muted-foreground font-semibold text-white/60 ml-1 flex items-center gap-2">
- <DollarSign size={12} className="opacity-40" /> Transfer Amount
+ <div className="space-y-2">
+ <label className="text-xs font-semibold ml-1 flex items-center gap-2" style={{ color: 'var(--text-secondary)' }}>
+ <DollarSign size={12} style={{ color: 'var(--text-muted)' }} /> Transfer Amount
  </label>
  <input
  type="number"
@@ -173,27 +170,29 @@ export const TransferView: React.FC<TransferViewProps> = ({ onBack }) => {
  step="0.01"
  min="0.01"
  required
- className="w-full bg-white/[0.03] border border-white/5 rounded-2xl px-6 py-5 font-semibold focus:border-primary/30 outline-none transition-all placeholder:text-white/20 shadow-inner"
+ className="w-full border rounded-2xl px-5 py-4 font-semibold outline-none transition-all placeholder:text-[#9E9B96] text-sm focus:border-[#0D7A6F]"
+ style={{ background: 'var(--bg-primary)', borderColor: 'var(--border-warm)', color: 'var(--text-primary)' }}
  />
  </div>
  </div>
 
- <div className="space-y-3">
- <label className="text-xs text-muted-foreground font-semibold text-white/60 ml-1 flex items-center gap-2">
- <PenTool size={12} className="opacity-40" /> Protocol Note
+ <div className="space-y-2">
+ <label className="text-xs font-semibold ml-1 flex items-center gap-2" style={{ color: 'var(--text-secondary)' }}>
+ <PenTool size={12} style={{ color: 'var(--text-muted)' }} /> Protocol Note
  </label>
  <input
  type="text"
  value={note}
  onChange={(e) => setNote(e.target.value)}
  placeholder="Encrypted reference tag..."
- className="w-full bg-white/[0.03] border border-white/5 rounded-2xl px-6 py-5 font-bold focus:border-primary/30 outline-none transition-all placeholder:text-white/20 shadow-inner"
+ className="w-full border rounded-2xl px-5 py-4 font-semibold outline-none transition-all placeholder:text-[#9E9B96] text-sm focus:border-[#0D7A6F]"
+ style={{ background: 'var(--bg-primary)', borderColor: 'var(--border-warm)', color: 'var(--text-primary)' }}
  />
  </div>
 
- <div className="pt-8 border-t border-white/5 space-y-4">
- <label className="text-xs text-muted-foreground font-semibold text-white/60 ml-1 flex items-center justify-center gap-2">
- <Lock size={12} className="opacity-40" /> Authorize with Node PIN
+ <div className="pt-6 border-t space-y-3" style={{ borderColor: 'var(--border-warm)' }}>
+ <label className="text-xs font-semibold ml-1 flex items-center justify-center gap-2" style={{ color: 'var(--text-secondary)' }}>
+ <Lock size={12} style={{ color: 'var(--text-muted)' }} /> Authorize with Node PIN
  </label>
  <input
  type="password"
@@ -202,12 +201,13 @@ export const TransferView: React.FC<TransferViewProps> = ({ onBack }) => {
  placeholder="••••"
  maxLength={6}
  required
- className="max-w-[240px] mx-auto block w-full bg-[#1a1715] border border-white/10 rounded-2xl px-6 py-6 font-semibold focus:border-primary/50 focus:shadow-lg outline-none transition-all placeholder:text-white/5 shadow-inner text-center text-2xl"
+ className="max-w-[200px] mx-auto block w-full border rounded-2xl px-5 py-4 font-bold text-center text-xl outline-none transition-all focus:border-[#0D7A6F]"
+ style={{ background: 'var(--bg-primary)', borderColor: 'var(--border-warm)', color: 'var(--text-primary)' }}
  />
  </div>
 
  {error && (
- <div className="bg-destructive/10 border border-destructive/20 text-destructive p-6 rounded-2xl text-xs text-muted-foreground font-semibold text-center animate-shake">
+ <div className="bg-destructive/10 border border-destructive/20 text-destructive p-4 rounded-2xl text-xs font-semibold text-center">
  {error}
  </div>
  )}
@@ -215,24 +215,24 @@ export const TransferView: React.FC<TransferViewProps> = ({ onBack }) => {
  <Button 
  type="submit" 
  disabled={isProcessing}
- className="w-full py-10 text-xl font-semibold bg-primary text-secondary rounded-2xl shadow-2xl hover:shadow-glow-cream transition-all active:scale-[0.98]"
+ className="w-full py-7 text-lg font-semibold rounded-full shadow-teal active:scale-[0.98]"
  >
  {isProcessing ? 'Validating Nodes...' : 'Execute Protocol'}
  </Button>
  </form>
 
- <div className="mt-8 flex items-center justify-center gap-8 opacity-40">
+ <div className="mt-8 flex items-center justify-center gap-8 text-xs font-semibold" style={{ color: 'var(--text-muted)' }}>
  <div className="flex items-center gap-2">
  <Shield size={14} />
- <span className="text-xs text-muted-foreground font-semibold ">End-to-End</span>
+ <span>End-to-End</span>
  </div>
  <div className="flex items-center gap-2">
  <Zap size={14} />
- <span className="text-xs text-muted-foreground font-semibold ">Sub-Second</span>
+ <span>Sub-Second</span>
  </div>
  <div className="flex items-center gap-2">
  <QrCode size={14} />
- <span className="text-xs text-muted-foreground font-semibold ">Mesh Link</span>
+ <span>Mesh Link</span>
  </div>
  </div>
  </div>
