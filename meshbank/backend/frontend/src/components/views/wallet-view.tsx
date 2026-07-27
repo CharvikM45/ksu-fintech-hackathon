@@ -59,7 +59,7 @@ export const WalletView: React.FC<WalletViewProps> = ({ onBack }) => {
  <div className="max-w-2xl mx-auto px-6 py-12 animate-fade-up">
  <button 
  onClick={onBack}
- className="group flex items-center gap-3 font-semibold text-xs mb-8 transition-all hover:text-[#0D7A6F]"
+ className="group flex items-center gap-3 font-semibold text-xs mb-8 transition-all hover:text-[#D4972A]"
  style={{ color: 'var(--text-secondary)' }}
  >
  <div className="size-8 rounded-full border flex items-center justify-center transition-all" style={{ borderColor: 'var(--border-warm)' }}>
@@ -71,7 +71,7 @@ export const WalletView: React.FC<WalletViewProps> = ({ onBack }) => {
  <div className="glass-card rounded-2xl p-10 relative overflow-hidden">
  <div className="flex items-center justify-between mb-10">
  <div className="flex items-center gap-5">
- <div className="mocha-gradient text-white p-4 rounded-2xl shadow-teal">
+ <div className="mocha-gradient text-white p-4 rounded-2xl shadow-gold">
  <Wallet size={32} strokeWidth={1.8} />
  </div>
  <div className="space-y-1">
@@ -80,7 +80,7 @@ export const WalletView: React.FC<WalletViewProps> = ({ onBack }) => {
  </div>
  </div>
  <div className="hidden md:block">
- <div className="flex items-center gap-2 px-4 py-2 rounded-full border" style={{ background: 'rgba(13,122,111,0.06)', borderColor: 'var(--border-warm)' }}>
+ <div className="flex items-center gap-2 px-4 py-2 rounded-full border" style={{ background: 'rgba(212,151,42,0.08)', borderColor: 'var(--border-warm)' }}>
  <ShieldCheck size={14} style={{ color: 'var(--accent-primary)' }} />
  <span className="text-xs font-semibold" style={{ color: 'var(--accent-primary)' }}>Verified Node</span>
  </div>
@@ -113,13 +113,13 @@ export const WalletView: React.FC<WalletViewProps> = ({ onBack }) => {
  step="0.01"
  min="0.01"
  required
- className="w-full border rounded-2xl pl-12 pr-8 py-6 text-3xl font-display font-bold outline-none transition-all focus:border-[#0D7A6F]"
+ className="w-full border rounded-2xl pl-12 pr-8 py-6 text-3xl font-display font-bold outline-none transition-all focus:border-[#D4972A]"
  style={{ background: 'var(--bg-primary)', borderColor: 'var(--border-warm)', color: 'var(--text-primary)' }}
  />
  </div>
 
  {success && (
- <div className="bg-[#1A9E73]/10 border border-[#1A9E73]/20 text-[#1A9E73] p-5 rounded-2xl text-xs font-semibold text-center animate-fade-up">
+ <div className="bg-[#D4972A]/10 border border-[#D4972A]/20 text-[#D4972A] p-5 rounded-2xl text-xs font-semibold text-center animate-fade-up">
  {success}
  </div>
  )}
@@ -127,7 +127,7 @@ export const WalletView: React.FC<WalletViewProps> = ({ onBack }) => {
  <Button 
  type="submit" 
  disabled={isProcessing}
- className="w-full py-7 text-lg font-semibold rounded-full shadow-teal active:scale-[0.98]"
+ className="w-full py-7 text-lg font-semibold rounded-full shadow-gold active:scale-[0.98]"
  >
  {isProcessing ? 'Synchronizing...' : 'Initialize Deposit'}
  </Button>

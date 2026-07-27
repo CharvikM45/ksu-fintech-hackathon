@@ -144,8 +144,8 @@ export const POSView: React.FC<{ onBack: () => void }> = ({ onBack }) => {
  return (
  <div className="max-w-md mx-auto px-6 py-24 text-center space-y-12 animate-fade-up">
  <div className="relative mx-auto w-32 h-32">
- <div className="relative size-full glass-card border-[#1A9E73]/30 flex items-center justify-center rounded-2xl shadow-warm">
- <CheckCircle className="size-16 text-[#1A9E73]" strokeWidth={1.5} />
+ <div className="relative size-full glass-card border-[#D4972A]/30 flex items-center justify-center rounded-2xl shadow-warm">
+ <CheckCircle className="size-16 text-[#D4972A]" strokeWidth={1.5} />
  </div>
  </div>
  
@@ -169,7 +169,7 @@ export const POSView: React.FC<{ onBack: () => void }> = ({ onBack }) => {
  <div className="grid grid-cols-2 gap-4">
  <div className="space-y-1">
  <span className="text-xs font-semibold" style={{ color: 'var(--text-muted)' }}>Node Status</span>
- <p className="text-xs font-bold text-[#1A9E73]">Broadcasted</p>
+ <p className="text-xs font-bold text-[#D4972A]">Broadcasted</p>
  </div>
  <div className="text-right space-y-1">
  <span className="text-xs font-semibold" style={{ color: 'var(--text-muted)' }}>Protocol</span>
@@ -179,7 +179,7 @@ export const POSView: React.FC<{ onBack: () => void }> = ({ onBack }) => {
  </div>
 
  <Button 
- className="w-full py-7 text-lg font-semibold rounded-full shadow-teal" 
+ className="w-full py-7 text-lg font-semibold rounded-full shadow-gold" 
  onClick={() => { setSuccess(null); setAmount('0'); setNote(''); }}
  >
  New Sale
@@ -192,7 +192,7 @@ export const POSView: React.FC<{ onBack: () => void }> = ({ onBack }) => {
  <div className="max-w-5xl mx-auto px-6 py-12 animate-fade-up">
  <button 
  onClick={onBack}
- className="group flex items-center gap-3 font-semibold text-xs mb-8 transition-all hover:text-[#0D7A6F]"
+ className="group flex items-center gap-3 font-semibold text-xs mb-8 transition-all hover:text-[#D4972A]"
  style={{ color: 'var(--text-secondary)' }}
  >
  <div className="size-8 rounded-full border flex items-center justify-center transition-all" style={{ borderColor: 'var(--border-warm)' }}>
@@ -214,8 +214,8 @@ export const POSView: React.FC<{ onBack: () => void }> = ({ onBack }) => {
  <div className="flex items-center gap-3 px-5 py-2.5 rounded-full border glass-card">
  <span className="text-xs font-semibold" style={{ color: 'var(--text-muted)' }}>Status:</span>
  <div className="flex items-center gap-2">
- <div className={`size-2 rounded-full ${isOnline ? 'bg-[#1A9E73]' : 'bg-red-500'}`} />
- <span className={`text-xs font-bold ${isOnline ? 'text-[#1A9E73]' : 'text-red-500'}`}>
+ <div className={`size-2 rounded-full ${isOnline ? 'bg-[#D4972A]' : 'bg-red-500'}`} />
+ <span className={`text-xs font-bold ${isOnline ? 'text-[#D4972A]' : 'text-red-500'}`}>
  {isOnline ? 'Mesh Online' : 'Local Only'}
  </span>
  </div>
@@ -224,7 +224,7 @@ export const POSView: React.FC<{ onBack: () => void }> = ({ onBack }) => {
 
  {!isVendor ? (
  <div className="glass-card rounded-3xl p-16 text-center max-w-2xl mx-auto relative overflow-hidden">
- <div className="size-24 mocha-gradient text-white p-6 rounded-3xl shadow-teal mx-auto mb-8 flex items-center justify-center">
+ <div className="size-24 mocha-gradient text-white p-6 rounded-3xl shadow-gold mx-auto mb-8 flex items-center justify-center">
  <Store size={48} strokeWidth={1.8} />
  </div>
  <div className="space-y-3 mb-8">
@@ -236,7 +236,7 @@ export const POSView: React.FC<{ onBack: () => void }> = ({ onBack }) => {
  <Button 
  onClick={handleToggleVendor} 
  disabled={isProcessing} 
- className="py-7 px-10 text-base font-semibold rounded-full shadow-teal"
+ className="py-7 px-10 text-base font-semibold rounded-full shadow-gold"
  >
  Initialize Merchant Node
  </Button>
@@ -274,7 +274,7 @@ export const POSView: React.FC<{ onBack: () => void }> = ({ onBack }) => {
  className={`flex items-center justify-center p-6 rounded-2xl text-2xl font-display font-bold transition-all border ${
  val === 'C' 
  ? 'bg-red-500/10 text-red-500 hover:bg-red-500/20' 
- : 'hover:border-[#0D7A6F] active:scale-95'
+ : 'hover:border-[#D4972A] active:scale-95'
  }`}
  style={{ background: val === 'C' ? undefined : 'var(--bg-primary)', borderColor: 'var(--border-warm)', color: val === 'C' ? undefined : 'var(--text-primary)' }}
  >
@@ -292,7 +292,7 @@ export const POSView: React.FC<{ onBack: () => void }> = ({ onBack }) => {
  <Button 
  onClick={handleCharge}
  disabled={isProcessing || parseFloat(amount) <= 0}
- className="w-full py-8 text-xl font-display font-bold rounded-full shadow-teal group"
+ className="w-full py-8 text-xl font-display font-bold rounded-full shadow-gold group"
  >
  {isProcessing ? 'Synchronizing...' : (
  <span className="flex items-center justify-center gap-3">
@@ -305,13 +305,13 @@ export const POSView: React.FC<{ onBack: () => void }> = ({ onBack }) => {
  <div className="space-y-6">
  <div className="grid grid-cols-2 gap-3">
  {[
- { label: 'Cumulative Revenue', value: stats.totalRevenue, icon: TrendingUp, color: 'text-[#0D7A6F]' },
- { label: 'Settlement Count', value: stats.totalTxns, icon: TerminalIcon, color: 'text-[#D4972A]' },
- { label: 'Cycle Yield', value: stats.todayRevenue, icon: Zap, color: 'text-[#1A9E73]' },
- { label: 'Peer Contacts', value: stats.todaySales, icon: Users, color: 'text-[#0D7A6F]' },
+ { label: 'Cumulative Revenue', value: stats.totalRevenue, icon: TrendingUp, color: 'text-[#D4972A]' },
+ { label: 'Settlement Count', value: stats.totalTxns, icon: TerminalIcon, color: 'text-[#C58B2B]' },
+ { label: 'Cycle Yield', value: stats.todayRevenue, icon: Zap, color: 'text-[#D4972A]' },
+ { label: 'Peer Contacts', value: stats.todaySales, icon: Users, color: 'text-[#D4972A]' },
  ].map((stat, i) => (
  <div key={i} className="glass-card p-5 rounded-2xl border">
- <div className={`p-2 rounded-lg bg-[rgba(13,122,111,0.06)] w-fit mb-3 ${stat.color}`}>
+ <div className={`p-2 rounded-lg bg-[rgba(212,151,42,0.08)] w-fit mb-3 ${stat.color}`}>
  <stat.icon size={16} />
  </div>
  <p className="text-xl font-display font-bold tracking-tight" style={{ color: 'var(--text-primary)' }}>
@@ -339,7 +339,7 @@ export const POSView: React.FC<{ onBack: () => void }> = ({ onBack }) => {
  </div>
  </div>
  <Button 
- className="w-full bg-white text-[#0D7A6F] font-semibold text-xs py-5 rounded-full hover:bg-white/90 border-none shadow-none mt-2"
+ className="w-full bg-white text-[#D4972A] font-semibold text-xs py-5 rounded-full hover:bg-white/90 border-none shadow-none mt-2"
  onClick={handleToggleVendor}
  >
  Deactivate Terminal
@@ -348,7 +348,7 @@ export const POSView: React.FC<{ onBack: () => void }> = ({ onBack }) => {
  </div>
 
  <div className="p-6 glass-card rounded-2xl border-dashed">
- <div className="flex items-center gap-2 mb-2" style={{ color: 'var(--accent-primary)' }}>
+ <div className="flex items-center gap-3 mb-2" style={{ color: 'var(--accent-primary)' }}>
  <Tag className="size-4" />
  <span className="text-xs font-bold uppercase tracking-wider">Tax Compliance</span>
  </div>

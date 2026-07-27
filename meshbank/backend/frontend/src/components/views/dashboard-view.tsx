@@ -30,9 +30,9 @@ export const DashboardView: React.FC<DashboardViewProps> = ({ onNavigate }) => {
 
   const generateRandomTransactions = () => {
     return Array.from({length: 5}).map((_, i) => (
-      <div key={i} className="flex items-center justify-between py-3 border-b last:border-0 hover:bg-[rgba(13,122,111,0.03)] transition-colors rounded px-2" style={{ borderColor: 'var(--border-warm)' }}>
+      <div key={i} className="flex items-center justify-between py-3 border-b last:border-0 hover:bg-[rgba(212,151,42,0.04)] transition-colors rounded px-2" style={{ borderColor: 'var(--border-warm)' }}>
          <div className="flex items-center gap-3">
-            <div className={`size-8 rounded-full flex items-center justify-center ${i % 2 === 0 ? 'bg-[#1A9E73]/10 text-[#1A9E73]' : 'bg-red-500/10 text-red-500'}`}>
+            <div className={`size-8 rounded-full flex items-center justify-center ${i % 2 === 0 ? 'bg-[#D4972A]/10 text-[#D4972A]' : 'bg-amber-700/10 text-amber-700'}`}>
                 {i % 2 === 0 ? <ArrowDownRight size={14} /> : <ArrowUpRight size={14} />}
             </div>
             <div className="flex flex-col">
@@ -40,7 +40,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({ onNavigate }) => {
               <span className="font-mono text-[10px]" style={{ color: 'var(--text-muted)' }}>{Math.floor(Math.random() * 59 + 1)}m ago</span>
             </div>
          </div>
-         <span className={`font-mono text-sm font-bold ${i % 2 === 0 ? 'text-[#1A9E73]' : ''}`} style={{ color: i % 2 === 0 ? undefined : 'var(--text-primary)' }}>
+         <span className={`font-mono text-sm font-bold ${i % 2 === 0 ? 'text-[#D4972A]' : ''}`} style={{ color: i % 2 === 0 ? undefined : 'var(--text-primary)' }}>
             {i % 2 === 0 ? '+' : '-'}${Math.floor(Math.random() * 400 + 10)}.00
          </span>
       </div>
@@ -55,8 +55,8 @@ export const DashboardView: React.FC<DashboardViewProps> = ({ onNavigate }) => {
       <div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-12 gap-6 relative">
         <div className="space-y-2 z-10">
           <div className="flex items-center gap-3 mb-2">
-            <div className="px-3 py-1 bg-[rgba(13,122,111,0.08)] border border-[rgba(13,122,111,0.2)] rounded-full text-[10px] font-mono text-[#0D7A6F] font-bold uppercase tracking-wider flex items-center gap-2">
-               <span className="size-1.5 rounded-full bg-[#0D7A6F] animate-pulse" />
+            <div className="px-3 py-1 bg-[rgba(212,151,42,0.08)] border border-[rgba(212,151,42,0.25)] rounded-full text-[10px] font-mono text-[#D4972A] font-bold uppercase tracking-wider flex items-center gap-2">
+               <span className="size-1.5 rounded-full bg-[#D4972A] animate-pulse" />
                Offline Terminal
             </div>
             <span className="text-[10px] font-mono" style={{ color: 'var(--text-muted)' }}>v1.2.4-stable-mesh</span>
@@ -84,15 +84,15 @@ export const DashboardView: React.FC<DashboardViewProps> = ({ onNavigate }) => {
           <div className="relative z-10 flex-1">
             <div className="flex justify-between items-start mb-10">
               <div className="flex items-center gap-4">
-                <div className="p-3 border rounded-2xl shadow-sm" style={{ background: 'rgba(13,122,111,0.06)', borderColor: 'var(--border-warm)' }}>
-                  <Wallet className="size-6" style={{ color: 'var(--accent-primary)' }} />
+                <div className="p-3 border rounded-2xl shadow-sm" style={{ background: 'rgba(212,151,42,0.08)', borderColor: 'var(--border-warm)' }}>
+                  <Wallet className="size-6 text-[#D4972A]" />
                 </div>
                 <div>
                   <h3 className="text-sm font-semibold" style={{ color: 'var(--text-secondary)' }}>Total Liquid Assets</h3>
                   <span className="font-mono text-[10px]" style={{ color: 'var(--text-muted)' }}>SYNCED: SECURE</span>
                 </div>
               </div>
-              <div className="px-3 py-1.5 bg-[#1A9E73]/10 border border-[#1A9E73]/20 text-[#1A9E73] rounded-full flex items-center gap-2">
+              <div className="px-3 py-1.5 bg-[#D4972A]/10 border border-[#D4972A]/25 text-[#D4972A] rounded-full flex items-center gap-2">
                 <TrendingUp className="size-3" />
                 <span className="text-xs font-bold">+14.2% MTD</span>
               </div>
@@ -105,11 +105,11 @@ export const DashboardView: React.FC<DashboardViewProps> = ({ onNavigate }) => {
             </div>
             
             {/* Graph Visual */}
-            <div className="w-full h-20 mt-6 flex items-end gap-1 opacity-70">
+            <div className="w-full h-20 mt-6 flex items-end gap-1 opacity-75">
                 {Array.from({length: 40}).map((_, i) => (
                     <div 
                         key={i} 
-                        className={`w-full rounded-t-sm transition-all duration-500 ease-in-out ${Math.random() > 0.7 ? 'bg-[#0D7A6F]' : 'bg-[#DDD9D2]'}`} 
+                        className={`w-full rounded-t-sm transition-all duration-500 ease-in-out ${Math.random() > 0.65 ? 'bg-[#D4972A]' : 'bg-[#DDD9D2]'}`} 
                         style={{ height: `${Math.max(12, Math.random() * 100)}%` }} 
                     />
                 ))}
@@ -117,11 +117,11 @@ export const DashboardView: React.FC<DashboardViewProps> = ({ onNavigate }) => {
           </div>
 
           <div className="grid grid-cols-2 gap-4 mt-8 relative z-10">
-             <button onClick={() => onNavigate('send')} className="h-14 flex items-center justify-center gap-3 bg-[#0D7A6F] text-white font-bold text-base rounded-2xl transition-all shadow-teal hover:bg-[#0A6159] hover:-translate-y-0.5">
+             <button onClick={() => onNavigate('send')} className="h-14 flex items-center justify-center gap-3 bg-[#D4972A] text-white font-bold text-base rounded-2xl transition-all shadow-gold hover:bg-[#B8811F] hover:-translate-y-0.5">
                 <ArrowUpRight size={20} />
                 Execute Transfer
              </button>
-             <button onClick={() => onNavigate('receive')} className="h-14 flex items-center justify-center gap-3 border font-bold text-base rounded-2xl transition-all hover:bg-[rgba(13,122,111,0.04)]" style={{ borderColor: 'var(--border-warm)', color: 'var(--text-primary)' }}>
+             <button onClick={() => onNavigate('receive')} className="h-14 flex items-center justify-center gap-3 border font-bold text-base rounded-2xl transition-all hover:bg-[rgba(212,151,42,0.05)]" style={{ borderColor: 'var(--border-warm)', color: 'var(--text-primary)' }}>
                 <ArrowDownRight size={20} />
                 Generate Request
              </button>
@@ -134,14 +134,14 @@ export const DashboardView: React.FC<DashboardViewProps> = ({ onNavigate }) => {
           {/* 24H Capital Flow */}
           <div className="glass-card p-6 rounded-3xl flex-1 flex flex-col">
             <div className="flex items-center gap-2 mb-6" style={{ color: 'var(--text-secondary)' }}>
-               <BarChart3 size={18} style={{ color: 'var(--accent-primary)' }} />
+               <BarChart3 size={18} className="text-[#D4972A]" />
                <h3 className="text-sm font-semibold" style={{ color: 'var(--text-primary)' }}>24H Capital Flow</h3>
             </div>
             
             <div className="grid grid-cols-2 gap-4 mb-6">
                 <div className="p-4 rounded-2xl border space-y-1" style={{ background: 'var(--bg-primary)', borderColor: 'var(--border-warm)' }}>
                     <span className="text-[10px] font-mono" style={{ color: 'var(--text-muted)' }}>INFLOW</span>
-                    <p className="font-mono text-lg font-bold text-[#1A9E73]">+$1,240</p>
+                    <p className="font-mono text-lg font-bold text-[#D4972A]">+$1,240</p>
                 </div>
                 <div className="p-4 rounded-2xl border space-y-1" style={{ background: 'var(--bg-primary)', borderColor: 'var(--border-warm)' }}>
                     <span className="text-[10px] font-mono" style={{ color: 'var(--text-muted)' }}>OUTFLOW</span>
@@ -150,7 +150,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({ onNavigate }) => {
             </div>
 
             <div className="flex items-center gap-2 mb-4 pt-4 border-t" style={{ borderColor: 'var(--border-warm)' }}>
-               <LineChart size={18} style={{ color: 'var(--accent-primary)' }} />
+               <LineChart size={18} className="text-[#D4972A]" />
                <h3 className="text-sm font-semibold" style={{ color: 'var(--text-primary)' }}>Recent Settlements</h3>
             </div>
             <div className="flex-1 overflow-y-auto custom-scrollbar pr-2 space-y-1 max-h-48">
@@ -160,26 +160,26 @@ export const DashboardView: React.FC<DashboardViewProps> = ({ onNavigate }) => {
 
           {/* Navigation Items */}
           <div className="glass-card p-6 rounded-3xl flex flex-col gap-3">
-             <button onClick={() => onNavigate('network')} className="w-full flex items-center justify-between p-4 rounded-xl border hover:bg-[rgba(13,122,111,0.04)] transition-all group" style={{ borderColor: 'var(--border-warm)' }}>
+             <button onClick={() => onNavigate('network')} className="w-full flex items-center justify-between p-4 rounded-xl border hover:bg-[rgba(212,151,42,0.05)] transition-all group" style={{ borderColor: 'var(--border-warm)' }}>
                  <div className="flex items-center gap-3">
-                   <Radio size={18} className="text-[#0D7A6F]" />
+                   <Radio size={18} className="text-[#D4972A]" />
                    <span className="text-sm font-bold" style={{ color: 'var(--text-primary)' }}>Node Telemetry</span>
                  </div>
                  <div className="flex items-center gap-2">
-                     <span className="font-mono text-[10px] text-[#1A9E73] bg-[#1A9E73]/10 px-2 py-0.5 rounded font-bold">SYNCED</span>
+                     <span className="font-mono text-[10px] text-[#D4972A] bg-[#D4972A]/10 px-2 py-0.5 rounded font-bold">SYNCED</span>
                      <ArrowUpRight size={14} style={{ color: 'var(--text-muted)' }} />
                  </div>
              </button>
 
-             <button onClick={() => onNavigate('pos')} className="w-full flex items-center justify-between p-4 rounded-xl border hover:bg-[rgba(13,122,111,0.04)] transition-all group" style={{ borderColor: 'var(--border-warm)' }}>
+             <button onClick={() => onNavigate('pos')} className="w-full flex items-center justify-between p-4 rounded-xl border hover:bg-[rgba(212,151,42,0.05)] transition-all group" style={{ borderColor: 'var(--border-warm)' }}>
                  <div className="flex items-center gap-3">
-                   <CreditCard size={18} className="text-[#D4972A]" />
+                   <CreditCard size={18} className="text-[#C58B2B]" />
                    <span className="text-sm font-bold" style={{ color: 'var(--text-primary)' }}>Vendor POS Terminal</span>
                  </div>
                  <ArrowUpRight size={14} style={{ color: 'var(--text-muted)' }} />
              </button>
 
-             <button onClick={() => onNavigate('history')} className="w-full flex items-center justify-between p-4 rounded-xl border hover:bg-[rgba(13,122,111,0.04)] transition-all group" style={{ borderColor: 'var(--border-warm)' }}>
+             <button onClick={() => onNavigate('history')} className="w-full flex items-center justify-between p-4 rounded-xl border hover:bg-[rgba(212,151,42,0.05)] transition-all group" style={{ borderColor: 'var(--border-warm)' }}>
                  <div className="flex items-center gap-3">
                    <Clock size={18} style={{ color: 'var(--text-muted)' }} />
                    <span className="text-sm font-bold" style={{ color: 'var(--text-primary)' }}>Full Ledger Audit</span>

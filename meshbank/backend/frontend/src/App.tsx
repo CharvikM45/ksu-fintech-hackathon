@@ -21,7 +21,7 @@ function AppContent() {
  return (
  <div className="min-h-screen flex items-center justify-center p-6" style={{ background: 'var(--bg-primary)' }}>
  <div className="glass-card p-12 rounded-2xl flex flex-col items-center space-y-6">
- <div className="size-16 mocha-gradient rounded-2xl flex items-center justify-center text-white shadow-lg animate-pulse">
+ <div className="size-16 mocha-gradient rounded-2xl flex items-center justify-center text-white shadow-gold animate-pulse">
  <Globe size={32} />
  </div>
  <div className="space-y-2 text-center">
@@ -39,12 +39,12 @@ function AppContent() {
 
  return (
  <div className="min-h-screen font-sans relative overflow-x-hidden" style={{ background: 'var(--bg-primary)', color: 'var(--text-primary)' }}>
- {/* Warm Background Layer — matching Bankify hero gradients */}
+ {/* Warm Background Layer — Bankify warm parchment & amber radial glow */}
  <div className="fixed inset-0 z-[-1] overflow-hidden pointer-events-none" style={{ background: 'var(--bg-primary)' }}>
- {/* Subtle teal radial glow top-right */}
- <div className="absolute top-[-10%] right-[-5%] w-[50vw] h-[50vw] rounded-full blur-[160px]" style={{ background: 'rgba(13,122,111,0.07)' }} />
- {/* Subtle gold glow bottom-left */}
- <div className="absolute bottom-[-10%] left-[-5%] w-[40vw] h-[40vw] rounded-full blur-[140px]" style={{ background: 'rgba(212,151,42,0.06)' }} />
+ {/* Warm gold radial glow top-right */}
+ <div className="absolute top-[-10%] right-[-5%] w-[50vw] h-[50vw] rounded-full blur-[160px]" style={{ background: 'rgba(212,151,42,0.08)' }} />
+ {/* Soft amber glow bottom-left */}
+ <div className="absolute bottom-[-10%] left-[-5%] w-[40vw] h-[40vw] rounded-full blur-[140px]" style={{ background: 'rgba(242,201,110,0.07)' }} />
  {/* Warm grid texture overlay */}
  <div className="absolute inset-0 bg-grid-pattern" />
  </div>
@@ -112,18 +112,18 @@ function AppContent() {
  )}
  </main>
 
- {/* Floating Action Button for AI Assistant — teal accent */}
+ {/* Floating Action Button for AI Assistant — warm amber gold */}
  {currentPage !== 'ai' && (
    <button 
      onClick={() => setCurrentPage('ai')}
      className="fixed bottom-8 right-8 z-50 size-16 rounded-full flex items-center justify-center hover:scale-110 active:scale-95 transition-all duration-300 group"
      style={{
        background: 'var(--accent-primary)',
-       boxShadow: '0 4px 20px rgba(13, 122, 111, 0.4)',
+       boxShadow: '0 4px 20px rgba(212, 151, 42, 0.4)',
      }}
    >
      <Bot className="size-7 text-white relative z-10" />
-     <div className="absolute top-0 right-0 size-3 bg-[#D4972A] rounded-full border-2 border-white animate-pulse" />
+     <div className="absolute top-0 right-0 size-3 bg-[#F2C96E] rounded-full border-2 border-white animate-pulse" />
    </button>
  )}
 

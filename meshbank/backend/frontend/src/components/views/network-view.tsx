@@ -21,9 +21,9 @@ export const NetworkView: React.FC<NetworkViewProps> = ({ onBack }) => {
 
   const generateRandomNodes = () => {
     return Array.from({length: 8}).map((_, i) => (
-      <div key={i} className="flex items-center justify-between p-2.5 border-b last:border-0 hover:bg-[rgba(13,122,111,0.03)] transition-colors rounded" style={{ borderColor: 'var(--border-warm)' }}>
+      <div key={i} className="flex items-center justify-between p-2.5 border-b last:border-0 hover:bg-[rgba(212,151,42,0.04)] transition-colors rounded" style={{ borderColor: 'var(--border-warm)' }}>
          <div className="flex items-center gap-3">
-            <div className={`size-2 rounded-full ${i % 3 === 0 ? 'bg-[#1A9E73] animate-pulse' : 'bg-[#DDD9D2]'}`} />
+            <div className={`size-2 rounded-full ${i % 3 === 0 ? 'bg-[#D4972A] animate-pulse' : 'bg-[#DDD9D2]'}`} />
             <span className="font-mono text-xs font-semibold" style={{ color: 'var(--text-primary)' }}>NODE_{Math.random().toString(36).substr(2, 6).toUpperCase()}</span>
          </div>
          <span className="font-mono text-xs font-semibold" style={{ color: 'var(--text-muted)' }}>{Math.floor(Math.random() * 80 + 10)}ms</span>
@@ -39,8 +39,8 @@ export const NetworkView: React.FC<NetworkViewProps> = ({ onBack }) => {
       <div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-12 gap-6 relative">
         <div className="space-y-2 z-10">
           <div className="flex items-center gap-3 mb-2">
-            <div className="px-3 py-1 bg-[#1A9E73]/10 border border-[#1A9E73]/20 rounded-full text-[10px] font-mono text-[#1A9E73] font-bold uppercase flex items-center gap-2">
-               <span className="size-1.5 rounded-full bg-[#1A9E73] animate-pulse" />
+            <div className="px-3 py-1 bg-[#D4972A]/10 border border-[#D4972A]/25 rounded-full text-[10px] font-mono text-[#D4972A] font-bold uppercase flex items-center gap-2">
+               <span className="size-1.5 rounded-full bg-[#D4972A] animate-pulse" />
                Live Telemetry
             </div>
             <span className="text-[10px] font-mono" style={{ color: 'var(--text-muted)' }}>v1.2.4-stable-mesh</span>
@@ -64,9 +64,9 @@ export const NetworkView: React.FC<NetworkViewProps> = ({ onBack }) => {
                  <Activity size={20} style={{ color: 'var(--accent-primary)' }} />
                  <h3 className="text-lg font-display font-bold" style={{ color: 'var(--text-primary)' }}>Mesh Network Topology</h3>
              </div>
-             <div className="px-3 py-1 bg-[rgba(13,122,111,0.08)] border rounded-full flex items-center gap-2" style={{ borderColor: 'var(--border-warm)' }}>
-              <Network className="size-3 text-[#0D7A6F]" />
-              <span className="text-xs font-semibold text-[#0D7A6F]">Sync OK</span>
+             <div className="px-3 py-1 bg-[rgba(212,151,42,0.08)] border rounded-full flex items-center gap-2" style={{ borderColor: 'var(--border-warm)' }}>
+              <Network className="size-3 text-[#D4972A]" />
+              <span className="text-xs font-semibold text-[#D4972A]">Sync OK</span>
             </div>
           </div>
           
@@ -75,7 +75,7 @@ export const NetworkView: React.FC<NetworkViewProps> = ({ onBack }) => {
              <div className="h-44 w-full rounded-2xl border relative overflow-hidden flex items-center justify-center" style={{ background: 'var(--bg-dark)', borderColor: 'var(--border-dark)' }}>
                 <div className="size-24 rounded-full border border-white/20 flex items-center justify-center">
                   <div className="size-12 rounded-full border border-white/40 flex items-center justify-center">
-                     <div className="size-3 rounded-full bg-[#7ECFC8] shadow-[0_0_15px_rgba(126,207,200,1)] animate-ping" />
+                     <div className="size-3 rounded-full bg-[#F2C96E] shadow-[0_0_15px_rgba(242,201,110,1)] animate-ping" />
                   </div>
                 </div>
                 {/* Faux nodes on radar */}
@@ -104,14 +104,14 @@ export const NetworkView: React.FC<NetworkViewProps> = ({ onBack }) => {
                        <span className="font-mono text-xs" style={{ color: 'var(--text-muted)' }}>CPU TEMP</span>
                        <p className="font-mono text-2xl font-bold" style={{ color: 'var(--text-primary)' }}>42.4°C</p>
                        <div className="w-full bg-[#DDD9D2] h-1.5 mt-2 rounded-full overflow-hidden">
-                           <div className="w-1/3 bg-[#1A9E73] h-full" />
+                           <div className="w-1/3 bg-[#D4972A] h-full" />
                        </div>
                    </div>
                    <div className="space-y-1.5 p-4 rounded-2xl border" style={{ background: 'var(--bg-primary)', borderColor: 'var(--border-warm)' }}>
                        <span className="font-mono text-xs" style={{ color: 'var(--text-muted)' }}>MEM USAGE</span>
                        <p className="font-mono text-2xl font-bold" style={{ color: 'var(--text-primary)' }}>1.8<span className="text-sm" style={{ color: 'var(--text-muted)' }}>/4.0 GB</span></p>
                        <div className="w-full bg-[#DDD9D2] h-1.5 mt-2 rounded-full overflow-hidden">
-                           <div className="w-1/2 bg-[#0D7A6F] h-full" />
+                           <div className="w-1/2 bg-[#C58B2B] h-full" />
                        </div>
                    </div>
                    <div className="space-y-1.5 p-4 rounded-2xl border" style={{ background: 'var(--bg-primary)', borderColor: 'var(--border-warm)' }}>
@@ -123,7 +123,7 @@ export const NetworkView: React.FC<NetworkViewProps> = ({ onBack }) => {
                    </div>
                    <div className="space-y-1.5 p-4 rounded-2xl border" style={{ background: 'var(--bg-primary)', borderColor: 'var(--border-warm)' }}>
                        <span className="font-mono text-xs" style={{ color: 'var(--text-muted)' }}>UPTIME</span>
-                       <p className="font-mono text-2xl font-bold text-[#1A9E73]">99.99%</p>
+                       <p className="font-mono text-2xl font-bold text-[#D4972A]">99.99%</p>
                        <p className="font-mono text-xs mt-1" style={{ color: 'var(--text-muted)' }}>Sys OK</p>
                    </div>
                </div>
@@ -145,7 +145,7 @@ export const NetworkView: React.FC<NetworkViewProps> = ({ onBack }) => {
                   </div>
                   <div className="flex justify-between items-center">
                      <span className="text-sm font-semibold" style={{ color: 'var(--text-secondary)' }}>Consensus Mode</span>
-                     <span className="font-mono text-xs text-[#1A9E73] bg-[#1A9E73]/10 px-2.5 py-1 rounded-full font-bold">Proof of Auth</span>
+                     <span className="font-mono text-xs text-[#D4972A] bg-[#D4972A]/10 px-2.5 py-1 rounded-full font-bold">Proof of Auth</span>
                   </div>
                </div>
             </div>

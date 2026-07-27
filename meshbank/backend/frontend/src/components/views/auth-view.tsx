@@ -48,7 +48,7 @@ export const AuthView: React.FC = () => {
  <div className="w-full max-w-[440px] glass-card p-10 rounded-2xl relative overflow-hidden group">
  
  <div className="flex flex-col items-center mb-8 relative">
- <div className="size-16 mocha-gradient text-white flex items-center justify-center rounded-2xl shadow-teal mb-5">
+ <div className="size-16 mocha-gradient text-white flex items-center justify-center rounded-2xl shadow-gold mb-5">
  <Globe size={32} strokeWidth={1.8} />
  </div>
  <h1 className="text-4xl font-display font-extrabold tracking-tight" style={{ color: 'var(--text-primary)' }}>
@@ -70,7 +70,7 @@ export const AuthView: React.FC = () => {
  type="text"
  value={name}
  onChange={(e) => setName(e.target.value)}
- className="w-full border rounded-2xl px-5 py-4 font-semibold outline-none transition-all placeholder:text-[#9E9B96] text-sm focus:border-[#0D7A6F] focus:ring-1 focus:ring-[#0D7A6F]"
+ className="w-full border rounded-2xl px-5 py-4 font-semibold outline-none transition-all placeholder:text-[#9E9B96] text-sm focus:border-[#D4972A] focus:ring-1 focus:ring-[#D4972A]"
  style={{ background: 'var(--bg-primary)', borderColor: 'var(--border-warm)', color: 'var(--text-primary)' }}
  placeholder="Identity Name"
  required
@@ -86,7 +86,7 @@ export const AuthView: React.FC = () => {
  type="tel"
  value={phone}
  onChange={(e) => setPhone(e.target.value)}
- className="w-full border rounded-2xl px-5 py-4 font-semibold outline-none transition-all placeholder:text-[#9E9B96] text-sm focus:border-[#0D7A6F] focus:ring-1 focus:ring-[#0D7A6F]"
+ className="w-full border rounded-2xl px-5 py-4 font-semibold outline-none transition-all placeholder:text-[#9E9B96] text-sm focus:border-[#D4972A] focus:ring-1 focus:ring-[#D4972A]"
  style={{ background: 'var(--bg-primary)', borderColor: 'var(--border-warm)', color: 'var(--text-primary)' }}
  placeholder="e.g. 555-1001"
  required
@@ -102,7 +102,7 @@ export const AuthView: React.FC = () => {
  value={pin}
  onChange={(e) => setPin(e.target.value)}
  maxLength={6}
- className="w-full border rounded-2xl px-5 py-4 font-semibold outline-none transition-all placeholder:text-[#9E9B96] text-sm focus:border-[#0D7A6F] focus:ring-1 focus:ring-[#0D7A6F]"
+ className="w-full border rounded-2xl px-5 py-4 font-semibold outline-none transition-all placeholder:text-[#9E9B96] text-sm focus:border-[#D4972A] focus:ring-1 focus:ring-[#D4972A]"
  style={{ background: 'var(--bg-primary)', borderColor: 'var(--border-warm)', color: 'var(--text-primary)' }}
  placeholder="••••"
  required
@@ -114,7 +114,7 @@ export const AuthView: React.FC = () => {
  <button
  type="button"
  onClick={() => setIsVendor(!isVendor)}
- className={`size-6 rounded-lg border transition-all flex items-center justify-center ${isVendor ? 'bg-[#0D7A6F] border-[#0D7A6F] text-white' : ''}`}
+ className={`size-6 rounded-lg border transition-all flex items-center justify-center ${isVendor ? 'bg-[#D4972A] border-[#D4972A] text-white' : ''}`}
  style={{ borderColor: 'var(--border-warm)' }}
  >
  {isVendor && <ShieldCheck size={14} strokeWidth={3} />}
@@ -132,7 +132,7 @@ export const AuthView: React.FC = () => {
  <Button 
  type="submit" 
  disabled={isLoading} 
- className="w-full py-7 text-sm font-semibold rounded-full shadow-teal transition-all duration-300"
+ className="w-full py-7 text-sm font-semibold rounded-full shadow-gold transition-all duration-300"
  >
  {isLoading ? (
  <span className="flex items-center gap-2">
@@ -171,7 +171,7 @@ export const AuthView: React.FC = () => {
  <button
  key={demo.phone}
  onClick={() => handleDemoLogin(demo.phone, demo.pin)}
- className="group relative flex flex-col items-center p-3 rounded-2xl border transition-all duration-300 hover:border-[#0D7A6F] hover:-translate-y-0.5"
+ className="group relative flex flex-col items-center p-3 rounded-2xl border transition-all duration-300 hover:border-[#D4972A] hover:-translate-y-0.5"
  style={{ background: 'var(--bg-primary)', borderColor: 'var(--border-warm)' }}
  >
  <span className="text-xl mb-1 group-hover:scale-110 transition-transform duration-300">{demo.icon}</span>

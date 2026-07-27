@@ -48,11 +48,11 @@ export const ReceiveView: React.FC<ReceiveViewProps> = ({ onBack }) => {
  };
 
  const drawFinderPattern = (x: number, y: number) => {
- ctx.fillStyle = '#0D7A6F'; // Bankify Teal
+ ctx.fillStyle = '#D4972A'; // Bankify Gold
  ctx.fillRect(x, y, 7 * moduleSize, 7 * moduleSize);
- ctx.fillStyle = '#FAFAF8'; // Bankify Surface
+ ctx.fillStyle = '#FAFAF8'; // Surface
  ctx.fillRect(x + moduleSize, y + moduleSize, 5 * moduleSize, 5 * moduleSize);
- ctx.fillStyle = '#0D7A6F'; // Bankify Teal
+ ctx.fillStyle = '#D4972A'; // Gold
  ctx.fillRect(x + 2 * moduleSize, y + 2 * moduleSize, 3 * moduleSize, 3 * moduleSize);
  };
 
@@ -73,7 +73,7 @@ export const ReceiveView: React.FC<ReceiveViewProps> = ({ onBack }) => {
  drawFinderPattern((moduleCount - 7) * moduleSize, 0);
  drawFinderPattern(0, (moduleCount - 7) * moduleSize);
 
- ctx.fillStyle = '#0D7A6F'; // Teal
+ ctx.fillStyle = '#D4972A'; // Gold
  for (let row = 0; row < moduleCount; row++) {
  for (let col = 0; col < moduleCount; col++) {
  if (isFinderArea(row, col)) continue;
@@ -90,7 +90,7 @@ export const ReceiveView: React.FC<ReceiveViewProps> = ({ onBack }) => {
  const logoSize = 5 * moduleSize;
  ctx.fillStyle = '#FAFAF8';
  ctx.fillRect(centerX, centerY, logoSize, logoSize);
- ctx.fillStyle = '#0D7A6F';
+ ctx.fillStyle = '#D4972A';
  ctx.font = `bold ${logoSize * 0.45}px Syne, sans-serif`;
  ctx.textAlign = 'center';
  ctx.textBaseline = 'middle';
@@ -103,7 +103,7 @@ export const ReceiveView: React.FC<ReceiveViewProps> = ({ onBack }) => {
  <div className="max-w-2xl mx-auto px-6 py-12 animate-fade-up text-center">
  <button 
  onClick={onBack}
- className="group flex items-center gap-3 font-semibold text-xs mb-8 transition-all hover:text-[#0D7A6F] mx-auto md:mx-0"
+ className="group flex items-center gap-3 font-semibold text-xs mb-8 transition-all hover:text-[#D4972A] mx-auto md:mx-0"
  style={{ color: 'var(--text-secondary)' }}
  >
  <div className="size-8 rounded-full border flex items-center justify-center transition-all" style={{ borderColor: 'var(--border-warm)' }}>
@@ -124,7 +124,7 @@ export const ReceiveView: React.FC<ReceiveViewProps> = ({ onBack }) => {
  <canvas ref={canvasRef} className="size-48 md:size-56" />
  </div>
  </div>
- <div className="absolute -bottom-3 -right-3 size-10 mocha-gradient text-white rounded-2xl flex items-center justify-center shadow-teal">
+ <div className="absolute -bottom-3 -right-3 size-10 mocha-gradient text-white rounded-2xl flex items-center justify-center shadow-gold">
  <QrCode size={18} />
  </div>
  </div>
@@ -137,17 +137,17 @@ export const ReceiveView: React.FC<ReceiveViewProps> = ({ onBack }) => {
  </div>
 
  <div className="grid grid-cols-2 gap-4">
- <button className="flex items-center justify-center gap-2 p-4 border rounded-full font-semibold text-xs transition-all hover:border-[#0D7A6F] hover:text-[#0D7A6F]" style={{ borderColor: 'var(--border-warm)', color: 'var(--text-primary)' }}>
+ <button className="flex items-center justify-center gap-2 p-4 border rounded-full font-semibold text-xs transition-all hover:border-[#D4972A] hover:text-[#D4972A]" style={{ borderColor: 'var(--border-warm)', color: 'var(--text-primary)' }}>
  <Download className="size-4" /> Save Node Card
  </button>
- <button className="flex items-center justify-center gap-2 p-4 border rounded-full font-semibold text-xs transition-all hover:border-[#0D7A6F] hover:text-[#0D7A6F]" style={{ borderColor: 'var(--border-warm)', color: 'var(--text-primary)' }}>
+ <button className="flex items-center justify-center gap-2 p-4 border rounded-full font-semibold text-xs transition-all hover:border-[#D4972A] hover:text-[#D4972A]" style={{ borderColor: 'var(--border-warm)', color: 'var(--text-primary)' }}>
  <Share2 className="size-4" /> Broadcast Link
  </button>
  </div>
 
  <div className="mt-8 p-5 rounded-2xl flex items-center gap-4 text-left border" style={{ background: 'var(--bg-primary)', borderColor: 'var(--border-warm)' }}>
- <div className="size-10 rounded-xl flex items-center justify-center shrink-0" style={{ background: 'rgba(13,122,111,0.08)' }}>
- <Shield className="size-5 text-[#0D7A6F]" />
+ <div className="size-10 rounded-xl flex items-center justify-center shrink-0" style={{ background: 'rgba(212,151,42,0.08)' }}>
+ <Shield className="size-5 text-[#D4972A]" />
  </div>
  <div className="space-y-0.5">
  <p className="text-xs font-bold" style={{ color: 'var(--text-primary)' }}>Peer Discovery Mode</p>

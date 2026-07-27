@@ -69,8 +69,8 @@ export const TransferView: React.FC<TransferViewProps> = ({ onBack }) => {
  return (
  <div className="max-w-md mx-auto px-6 py-24 text-center space-y-12 animate-fade-up">
  <div className="relative mx-auto w-32 h-32">
- <div className="relative size-full glass-card border-[#1A9E73]/30 flex items-center justify-center rounded-2xl shadow-warm">
- <CheckCircle className="size-16 text-[#1A9E73]" strokeWidth={1.5} />
+ <div className="relative size-full glass-card border-[#D4972A]/30 flex items-center justify-center rounded-2xl shadow-warm">
+ <CheckCircle className="size-16 text-[#D4972A]" strokeWidth={1.5} />
  </div>
  </div>
  
@@ -87,7 +87,7 @@ export const TransferView: React.FC<TransferViewProps> = ({ onBack }) => {
  </div>
  <div className="text-right">
  <span className="text-xs font-semibold" style={{ color: 'var(--text-muted)' }}>Settlement</span>
- <p className="text-2xl font-display font-bold tracking-tight text-[#1A9E73]">-${success.amount.toFixed(2)}</p>
+ <p className="text-2xl font-display font-bold tracking-tight text-[#D4972A]">-${success.amount.toFixed(2)}</p>
  </div>
  </div>
 
@@ -99,7 +99,7 @@ export const TransferView: React.FC<TransferViewProps> = ({ onBack }) => {
  <div className="text-right space-y-1">
  <span className="text-xs font-semibold" style={{ color: 'var(--text-muted)' }}>Status</span>
  <div className="flex justify-end">
- <span className="bg-[#1A9E73]/10 text-[#1A9E73] px-2 py-0.5 rounded text-xs font-semibold border border-[#1A9E73]/20">
+ <span className="bg-[#D4972A]/10 text-[#D4972A] px-2 py-0.5 rounded text-xs font-semibold border border-[#D4972A]/20">
  {success.status}
  </span>
  </div>
@@ -108,7 +108,7 @@ export const TransferView: React.FC<TransferViewProps> = ({ onBack }) => {
  </div>
 
  <Button 
- className="w-full py-7 text-lg font-semibold rounded-full shadow-teal" 
+ className="w-full py-7 text-lg font-semibold rounded-full shadow-gold" 
  onClick={onBack}
  >
  Return to Terminal
@@ -121,7 +121,7 @@ export const TransferView: React.FC<TransferViewProps> = ({ onBack }) => {
  <div className="max-w-2xl mx-auto px-6 py-12 animate-fade-up">
  <button 
  onClick={onBack}
- className="group flex items-center gap-3 font-semibold text-xs mb-8 transition-all hover:text-[#0D7A6F]"
+ className="group flex items-center gap-3 font-semibold text-xs mb-8 transition-all hover:text-[#D4972A]"
  style={{ color: 'var(--text-secondary)' }}
  >
  <div className="size-8 rounded-full border flex items-center justify-center transition-all" style={{ borderColor: 'var(--border-warm)' }}>
@@ -132,7 +132,7 @@ export const TransferView: React.FC<TransferViewProps> = ({ onBack }) => {
 
  <div className="glass-card rounded-2xl p-10 relative overflow-hidden">
  <div className="flex items-center gap-5 mb-10">
- <div className="mocha-gradient text-white p-4 rounded-2xl shadow-teal">
+ <div className="mocha-gradient text-white p-4 rounded-2xl shadow-gold">
  <Send size={32} strokeWidth={1.8} />
  </div>
  <div className="space-y-1">
@@ -153,7 +153,7 @@ export const TransferView: React.FC<TransferViewProps> = ({ onBack }) => {
  onChange={(e) => setRecipientPhone(e.target.value)}
  placeholder="000-000-0000"
  required
- className="w-full border rounded-2xl px-5 py-4 font-semibold outline-none transition-all placeholder:text-[#9E9B96] text-sm focus:border-[#0D7A6F]"
+ className="w-full border rounded-2xl px-5 py-4 font-semibold outline-none transition-all placeholder:text-[#9E9B96] text-sm focus:border-[#D4972A]"
  style={{ background: 'var(--bg-primary)', borderColor: 'var(--border-warm)', color: 'var(--text-primary)' }}
  />
  </div>
@@ -170,7 +170,7 @@ export const TransferView: React.FC<TransferViewProps> = ({ onBack }) => {
  step="0.01"
  min="0.01"
  required
- className="w-full border rounded-2xl px-5 py-4 font-semibold outline-none transition-all placeholder:text-[#9E9B96] text-sm focus:border-[#0D7A6F]"
+ className="w-full border rounded-2xl px-5 py-4 font-semibold outline-none transition-all placeholder:text-[#9E9B96] text-sm focus:border-[#D4972A]"
  style={{ background: 'var(--bg-primary)', borderColor: 'var(--border-warm)', color: 'var(--text-primary)' }}
  />
  </div>
@@ -185,7 +185,7 @@ export const TransferView: React.FC<TransferViewProps> = ({ onBack }) => {
  value={note}
  onChange={(e) => setNote(e.target.value)}
  placeholder="Encrypted reference tag..."
- className="w-full border rounded-2xl px-5 py-4 font-semibold outline-none transition-all placeholder:text-[#9E9B96] text-sm focus:border-[#0D7A6F]"
+ className="w-full border rounded-2xl px-5 py-4 font-semibold outline-none transition-all placeholder:text-[#9E9B96] text-sm focus:border-[#D4972A]"
  style={{ background: 'var(--bg-primary)', borderColor: 'var(--border-warm)', color: 'var(--text-primary)' }}
  />
  </div>
@@ -201,7 +201,7 @@ export const TransferView: React.FC<TransferViewProps> = ({ onBack }) => {
  placeholder="••••"
  maxLength={6}
  required
- className="max-w-[200px] mx-auto block w-full border rounded-2xl px-5 py-4 font-bold text-center text-xl outline-none transition-all focus:border-[#0D7A6F]"
+ className="max-w-[200px] mx-auto block w-full border rounded-2xl px-5 py-4 font-bold text-center text-xl outline-none transition-all focus:border-[#D4972A]"
  style={{ background: 'var(--bg-primary)', borderColor: 'var(--border-warm)', color: 'var(--text-primary)' }}
  />
  </div>
@@ -215,7 +215,7 @@ export const TransferView: React.FC<TransferViewProps> = ({ onBack }) => {
  <Button 
  type="submit" 
  disabled={isProcessing}
- className="w-full py-7 text-lg font-semibold rounded-full shadow-teal active:scale-[0.98]"
+ className="w-full py-7 text-lg font-semibold rounded-full shadow-gold active:scale-[0.98]"
  >
  {isProcessing ? 'Validating Nodes...' : 'Execute Protocol'}
  </Button>

@@ -73,7 +73,7 @@ export const HistoryView: React.FC<{ onBack: () => void }> = ({ onBack }) => {
  <div className="max-w-5xl mx-auto px-6 py-12 animate-fade-up">
  <button 
  onClick={onBack}
- className="group flex items-center gap-3 font-semibold text-xs mb-8 transition-all hover:text-[#0D7A6F]"
+ className="group flex items-center gap-3 font-semibold text-xs mb-8 transition-all hover:text-[#D4972A]"
  style={{ color: 'var(--text-secondary)' }}
  >
  <div className="size-8 rounded-full border flex items-center justify-center transition-all" style={{ borderColor: 'var(--border-warm)' }}>
@@ -99,8 +99,8 @@ export const HistoryView: React.FC<{ onBack: () => void }> = ({ onBack }) => {
  onClick={() => setFilter(f)}
  className={`px-5 py-2 rounded-full text-xs font-semibold uppercase tracking-wider transition-all ${
  filter === f 
- ? 'bg-[#0D7A6F] text-white shadow-teal' 
- : 'hover:text-[#0D7A6F]'
+ ? 'bg-[#D4972A] text-white shadow-gold' 
+ : 'hover:text-[#D4972A]'
  }`}
  style={{ color: filter === f ? undefined : 'var(--text-secondary)' }}
  >
@@ -119,7 +119,7 @@ export const HistoryView: React.FC<{ onBack: () => void }> = ({ onBack }) => {
  value={search}
  onChange={(e) => setSearch(e.target.value)}
  placeholder="Query sequence hash or identity..."
- className="w-full border rounded-2xl pl-12 pr-6 py-4 font-semibold text-sm outline-none transition-all focus:border-[#0D7A6F]"
+ className="w-full border rounded-2xl pl-12 pr-6 py-4 font-semibold text-sm outline-none transition-all focus:border-[#D4972A]"
  style={{ background: 'var(--bg-surface)', borderColor: 'var(--border-warm)', color: 'var(--text-primary)' }}
  />
  </div>
@@ -127,7 +127,7 @@ export const HistoryView: React.FC<{ onBack: () => void }> = ({ onBack }) => {
  <div className="space-y-3">
  {isLoading ? (
  <div className="p-16 text-center glass-card rounded-2xl">
- <div className="size-10 border-2 border-t-[#0D7A6F] rounded-full animate-spin mx-auto mb-4" style={{ borderColor: 'var(--border-warm)', borderTopColor: '#0D7A6F' }} />
+ <div className="size-10 border-2 border-t-[#D4972A] rounded-full animate-spin mx-auto mb-4" style={{ borderColor: 'var(--border-warm)', borderTopColor: '#D4972A' }} />
  <p className="font-semibold text-xs" style={{ color: 'var(--text-muted)' }}>Accessing Ledger...</p>
  </div>
  ) : filteredTransactions.length === 0 ? (
@@ -138,10 +138,10 @@ export const HistoryView: React.FC<{ onBack: () => void }> = ({ onBack }) => {
  filteredTransactions.map((txn) => (
  <div 
  key={txn.id}
- className="flex items-center justify-between p-5 glass-card rounded-2xl hover:border-[#0D7A6F] transition-all group"
+ className="flex items-center justify-between p-5 glass-card rounded-2xl hover:border-[#D4972A] transition-all group"
  >
  <div className="flex items-center gap-4">
- <div className={`size-12 flex items-center justify-center rounded-2xl border ${txn.direction === 'sent' ? 'bg-black/5 text-[#1A1A18]' : 'bg-[#1A9E73]/10 text-[#1A9E73]'}`} style={{ borderColor: 'var(--border-warm)' }}>
+ <div className={`size-12 flex items-center justify-center rounded-2xl border ${txn.direction === 'sent' ? 'bg-black/5 text-[#1A1A18]' : 'bg-[#D4972A]/10 text-[#D4972A]'}`} style={{ borderColor: 'var(--border-warm)' }}>
  {txn.direction === 'sent' ? <ArrowUpRight className="size-5" /> : <ArrowDownLeft className="size-5" />}
  </div>
  <div>
@@ -164,7 +164,7 @@ export const HistoryView: React.FC<{ onBack: () => void }> = ({ onBack }) => {
  </div>
  </div>
  <div className="flex flex-col items-end gap-2">
- <p className={`text-xl font-display font-bold ${txn.direction === 'sent' ? '' : 'text-[#1A9E73]'}`} style={{ color: txn.direction === 'sent' ? 'var(--text-primary)' : undefined }}>
+ <p className={`text-xl font-display font-bold ${txn.direction === 'sent' ? '' : 'text-[#D4972A]'}`} style={{ color: txn.direction === 'sent' ? 'var(--text-primary)' : undefined }}>
  {txn.direction === 'sent' ? '-' : '+'}{formatCurrency(txn.amount)}
  </p>
  </div>
@@ -186,12 +186,12 @@ export const HistoryView: React.FC<{ onBack: () => void }> = ({ onBack }) => {
  </div>
  <div className="space-y-1">
  <span className="text-xs font-semibold" style={{ color: 'var(--text-muted)' }}>Total Inflow</span>
- <p className="text-2xl font-display font-bold text-[#1A9E73]">
+ <p className="text-2xl font-display font-bold text-[#D4972A]">
  ${transactions.filter(t => t.direction === 'received').reduce((acc, t) => acc + t.amount, 0).toLocaleString()}
  </p>
  </div>
  </div>
- <Button className="w-full mt-8 font-semibold text-xs py-6 rounded-full shadow-teal">
+ <Button className="w-full mt-8 font-semibold text-xs py-6 rounded-full shadow-gold">
  <Download className="size-4 mr-2" /> Export Ledger
  </Button>
  </div>
