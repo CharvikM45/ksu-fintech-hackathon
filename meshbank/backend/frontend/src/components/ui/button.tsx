@@ -8,12 +8,12 @@ const buttonVariants = cva(
  {
  variants: {
  variant: {
- default: "bg-[#D4972A] text-white shadow-gold hover:bg-[#B8811F] hover:shadow-gold-hover hover:-translate-y-[1px]",
+ default: "bg-[#0D7A6F] text-white shadow-teal hover:bg-[#0A6159] hover:shadow-teal-hover hover:-translate-y-[1px]",
  destructive: "bg-destructive text-destructive-foreground hover:bg-destructive/90 shadow-warm",
- outline: "border border-[#DDD9D2] bg-transparent text-[#1A1A18] hover:border-[#D4972A] hover:text-[#D4972A] hover:bg-[rgba(212,151,42,0.05)]",
+ outline: "border border-[#DDD9D2] bg-transparent text-[#1A1A18] hover:border-[#0D7A6F] hover:text-[#0D7A6F] hover:bg-[rgba(13,122,111,0.04)]",
  secondary: "bg-[#F4F1EC] text-[#1A1A18] border border-[#DDD9D2] shadow-warm hover:bg-[#EDE9E3]",
- ghost: "hover:bg-[rgba(212,151,42,0.05)] hover:text-[#D4972A] text-[#6B6860]",
- link: "text-[#D4972A] underline-offset-4 hover:underline shadow-none",
+ ghost: "hover:bg-[rgba(13,122,111,0.04)] hover:text-[#0D7A6F] text-[#6B6860]",
+ link: "text-[#0D7A6F] underline-offset-4 hover:underline shadow-none",
  },
  size: {
  default: "h-10 px-5 py-2",

@@ -22,11 +22,17 @@ export default {
         sans: ['Manrope', 'sans-serif'],
       },
       colors: {
-        /* Bankify Warm Parchment & Amber/Gold Palette (Non-Green) */
+        /* Exact Bankify Palette from Landing Page */
         parchment: {
           DEFAULT: '#F4F1EC',
           light: '#FAFAF8',
           dark: '#EDE9E3',
+        },
+        teal: {
+          DEFAULT: '#0D7A6F',
+          hover: '#0A6159',
+          soft: '#7ECFC8',
+          muted: 'rgba(13, 122, 111, 0.08)',
         },
         gold: {
           DEFAULT: '#D4972A',
@@ -34,14 +40,9 @@ export default {
           soft: '#F2C96E',
           muted: 'rgba(212, 151, 42, 0.08)',
         },
-        amber: {
-          DEFAULT: '#C58B2B',
-          dark: '#9A6A1A',
-          light: '#F5D78B',
-        },
-        charcoal: {
-          DEFAULT: '#181614',
-          light: '#24211E',
+        forest: {
+          DEFAULT: '#0E1A18',
+          light: '#152420',
         },
 
         border: "hsl(var(--border))",
@@ -51,7 +52,7 @@ export default {
         foreground: "hsl(var(--foreground))",
 
         primary: {
-          DEFAULT: "#D4972A",
+          DEFAULT: "#0D7A6F",
           foreground: "#ffffff",
         },
         secondary: {
@@ -91,8 +92,8 @@ export default {
         'warm': '0 2px 24px rgba(0,0,0,0.04)',
         'warm-lg': '0 32px 64px -12px rgba(0,0,0,0.08), 0 8px 24px -4px rgba(0,0,0,0.04)',
         'warm-xl': '0 40px 80px -20px rgba(0,0,0,0.12)',
-        'gold': '0 1px 3px rgba(212, 151, 42, 0.25), 0 4px 12px rgba(212, 151, 42, 0.15)',
-        'gold-hover': '0 4px 20px rgba(212, 151, 42, 0.35)',
+        'teal': '0 1px 3px rgba(13, 122, 111, 0.25), 0 4px 12px rgba(13, 122, 111, 0.15)',
+        'teal-hover': '0 4px 20px rgba(13, 122, 111, 0.3)',
       },
       keyframes: {
         "accordion-down": {

@@ -361,7 +361,7 @@
 
         <div class="hero-ctas fade-up delay-300">
             <a href="{{ url_for('product.product') }}" class="btn btn-primary btn-lg">Explore Bankify</a>
-            <a href="#demo" class="btn btn-ghost btn-lg">Watch Demo</a>
+            <a href="{{ url_for('main.meshbank_demo') }}" class="btn btn-ghost btn-lg">Watch Demo</a>
         </div>
 
         <div class="hero-visual fade-up delay-400">
@@ -557,7 +557,7 @@
                 </div>
                 <h3 style="color: #fff; margin-bottom: 1rem; text-align: center; font-size: 1.5rem;">Experience MeshBank Full Screen</h3>
                 <p style="color: var(--text-inverse-2); text-align: center; margin-bottom: 2.5rem; max-width: 350px; line-height: 1.6;">Launch the interactive demo in a dedicated environment to explore the complete offline banking interface.</p>
-                <a href="/demo/meshbank" target="_blank" class="btn btn-primary btn-lg" style="font-size: 1.1rem; padding: 1rem 2rem; border-radius: 50px; text-decoration: none; display: inline-flex; align-items: center; gap: 8px;">
+                <a href="{{ url_for('main.meshbank_demo') }}" target="_blank" class="btn btn-primary btn-lg" style="font-size: 1.1rem; padding: 1rem 2rem; border-radius: 50px; text-decoration: none; display: inline-flex; align-items: center; gap: 8px;">
                     Launch Interactive Demo
                     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
                 </a>

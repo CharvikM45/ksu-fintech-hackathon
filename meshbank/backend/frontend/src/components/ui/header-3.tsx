@@ -68,7 +68,7 @@ export function Header() {
 			<nav className="mx-auto flex h-20 w-full max-w-7xl items-center justify-between px-8">
 				<div className="flex items-center gap-12">
 					<a href="/" className="flex items-center gap-3 group">
-						<div className="mocha-gradient text-white p-2 rounded-xl shadow-gold group-hover:scale-110 transition-transform duration-500">
+						<div className="mocha-gradient text-white p-2 rounded-xl shadow-teal group-hover:scale-110 transition-transform duration-500">
  <Globe size={22} strokeWidth={2} />
  </div>
  <div className="flex flex-col">
@@ -81,7 +81,7 @@ export function Header() {
 					<NavigationMenu className="hidden lg:flex">
 						<NavigationMenuList className="gap-4">
 							<NavigationMenuItem>
-								<NavigationMenuTrigger className="bg-transparent hover:text-[#D4972A] transition-colors text-xs font-semibold flex items-center gap-2" style={{ color: 'var(--text-secondary)' }}>
+								<NavigationMenuTrigger className="bg-transparent hover:text-[#0D7A6F] transition-colors text-xs font-semibold flex items-center gap-2" style={{ color: 'var(--text-secondary)' }}>
  Protocol <ChevronDown size={12} className="opacity-40" />
  </NavigationMenuTrigger>
 								<NavigationMenuContent>
@@ -95,7 +95,7 @@ export function Header() {
 								</NavigationMenuContent>
 							</NavigationMenuItem>
 							<NavigationMenuItem>
-								<NavigationMenuTrigger className="bg-transparent hover:text-[#D4972A] transition-colors text-xs font-semibold flex items-center gap-2" style={{ color: 'var(--text-secondary)' }}>
+								<NavigationMenuTrigger className="bg-transparent hover:text-[#0D7A6F] transition-colors text-xs font-semibold flex items-center gap-2" style={{ color: 'var(--text-secondary)' }}>
  Network <ChevronDown size={12} className="opacity-40" />
  </NavigationMenuTrigger>
 								<NavigationMenuContent>
@@ -112,7 +112,7 @@ export function Header() {
 												<li key={i}>
 													<NavigationMenuLink
 														href={item.href}
-														className="flex p-3 hover:bg-[rgba(212,151,42,0.05)] rounded-xl items-center gap-x-3 text-xs font-semibold transition-all group"
+														className="flex p-3 hover:bg-[rgba(13,122,111,0.04)] rounded-xl items-center gap-x-3 text-xs font-semibold transition-all group"
 														style={{ color: 'var(--text-secondary)' }}
 													>
 														<item.icon className="size-4 transition-colors" style={{ color: 'var(--text-muted)' }} />
@@ -135,7 +135,7 @@ export function Header() {
  <span className="text-xs font-semibold" style={{ color: 'var(--text-muted)' }}>Local Node</span>
  <span className="text-xs font-semibold" style={{ color: 'var(--text-primary)' }}>{user.name}</span>
  </div>
-						<div className="size-10 mocha-gradient rounded-full p-0.5 shadow-gold">
+						<div className="size-10 mocha-gradient rounded-full p-0.5 shadow-teal">
  <div className="size-full rounded-full flex items-center justify-center text-white font-semibold text-xs" style={{ background: 'var(--accent-primary)' }}>
  {user.name[0]}
  </div>
@@ -152,7 +152,7 @@ export function Header() {
 					) : (
 						<div className="flex items-center gap-4">
 							<Button variant="ghost" className="text-xs font-semibold">Sign In</Button>
-							<Button className="text-xs font-semibold px-8 rounded-full shadow-gold">Join Network</Button>
+							<Button className="text-xs font-semibold px-8 rounded-full shadow-teal">Join Network</Button>
 						</div>
 					)}
 				</div>
@@ -173,13 +173,13 @@ export function Header() {
  {user && (
  <div className="p-6 glass-card rounded-2xl flex items-center justify-between group">
  <div className="flex items-center gap-4">
- <div className="mocha-gradient text-white size-12 rounded-xl flex items-center justify-center shadow-gold">
+ <div className="mocha-gradient text-white size-12 rounded-xl flex items-center justify-center shadow-teal">
  <User size={24} />
  </div>
  <div className="flex flex-col">
  <span className="font-semibold text-base tracking-tight" style={{ color: 'var(--text-primary)' }}>{user.name}</span>
  <div className="flex items-center gap-2 mt-1">
- <div className="size-1 bg-[#D4972A] rounded-full animate-pulse" />
+ <div className="size-1 bg-[#1A9E73] rounded-full animate-pulse" />
  <span className="text-xs font-semibold" style={{ color: 'var(--text-muted)' }}>Active Peer</span>
  </div>
  </div>
@@ -202,7 +202,7 @@ export function Header() {
 				{!user && (
 					<div className="flex flex-col gap-4 pb-12">
 						<Button variant="outline" className="w-full py-8 rounded-2xl font-semibold text-xs">Access Terminal</Button>
-						<Button className="w-full py-8 rounded-2xl font-semibold text-xs shadow-gold">Initialize Identity</Button>
+						<Button className="w-full py-8 rounded-2xl font-semibold text-xs shadow-teal">Initialize Identity</Button>
 					</div>
 				)}
 			</MobileMenu>
@@ -235,8 +235,8 @@ function MobileMenu({ open, children, className, ...props }: any) {
 function ListItem({ title, description, icon: Icon, className, href }: LinkItem & { className?: string }) {
 	return (
 		<NavigationMenuLink asChild>
-			<a href={href} className={cn("flex flex-row gap-4 items-center p-4 rounded-2xl hover:bg-[rgba(212,151,42,0.05)] border border-transparent hover:border-[var(--border-warm)] transition-all duration-300 group", className)}>
-				<div className="flex aspect-square size-12 items-center justify-center rounded-xl border transition-all duration-500 shadow-warm" style={{ background: 'rgba(212,151,42,0.08)', borderColor: 'var(--border-warm)' }}>
+			<a href={href} className={cn("flex flex-row gap-4 items-center p-4 rounded-2xl hover:bg-[rgba(13,122,111,0.04)] border border-transparent hover:border-[var(--border-warm)] transition-all duration-300 group", className)}>
+				<div className="flex aspect-square size-12 items-center justify-center rounded-xl border transition-all duration-500 shadow-warm" style={{ background: 'rgba(13,122,111,0.06)', borderColor: 'var(--border-warm)' }}>
 					<Icon className="size-5 transition-colors" style={{ color: 'var(--accent-primary)' }} />
 				</div>
 				<div className="flex flex-col">
