@@ -1,19 +1,57 @@
-# 🏦 MeshBank — Offline Microbank & POS Network
+# MeshBank / Bankify — Offline-First Microbanking Prototype
 
-> Bank without borders. Bank without internet.
+**Fintech · Backend Engineering · Raspberry Pi · Offline Systems**
 
-MeshBank is an offline-first banking system that runs on a Raspberry Pi (or any computer). Users connect via Wi-Fi and can create accounts, transfer money, pay vendors, and receive AI-powered financial insights — all without internet.
+MeshBank explores a practical problem: how can communities access basic financial tools when reliable internet connectivity is unavailable? This hackathon prototype runs a local Python/Flask service on a computer or Raspberry Pi, allowing nearby devices to connect over a local network and use account, transfer, and merchant point-of-sale workflows.
+
+The broader **Bankify** project combines the software with a field-oriented device/enclosure concept. The team also spoke with finance professionals in Africa to understand financial-access challenges and inform the product direction.
+
+> **Important:** This is a demonstration prototype—not a regulated bank, production payment processor, or deployed financial service. Demo balances and transfers are simulated; do not enter real banking credentials or personal financial information.
+
+## Recognition
+
+- **3rd place:** KSU FinTech High School Hackathon
+- **Top-five finish:** KSU FinTech College Hackathon
+
+## Architecture at a glance
+
+| Component | Implementation |
+| --- | --- |
+| Local server | Python / Flask REST API |
+| Persistence | SQLite transaction and account data |
+| Payments UX | Peer-to-peer wallet transfers, vendor payment requests, balances, transaction history |
+| Local access | Devices connect to the host over Wi-Fi; Raspberry Pi is a target platform |
+| Risk experiments | Rule-based anomaly scoring for transfer amount, frequency, and activity spikes |
+| Insights | Transaction summaries, spending patterns, and simple balance projections |
+| Assistant | Offline intent matching via regular-expression patterns |
+| Frontend | HTML, CSS, and JavaScript |
+
+### System design
+
+```text
+Mobile / laptop browser
+        |
+        | Local Wi-Fi (no internet required for core demo)
+        v
+Flask REST API
+  |--- Authentication and wallet routes
+  |--- Vendor POS flows
+  |--- Fraud rules and financial insights
+  |--- Demo sync endpoint
+        |
+        v
+SQLite ledger / local state
+```
+
+The repository contains the [MeshBank application](meshbank/) and [Bankify product site](bankify/). A [browser demonstration](https://bankify.dev/demo/meshbank) is also referenced by the project; its availability may vary.
+
+## Engineering considerations
+
+The project emphasizes API-backed business flows and offline usability. Real financial deployment would additionally require a threat model, secure account recovery and credential storage, transactional guarantees and reconciliation, independent security testing, regulatory review, and careful treatment of intermittent connectivity. The current repository should be evaluated as a prototype, not a production-ready banking system.
 
 ---
 
-## 🌍 Project Ecosystem
-
-Bankify is more than just a microbank; it's a complete hardware and software ecosystem:
-1. **[Bankify Product Site](./bankify)**: A premium showcase for the mission, team, and hardware.
-2. **[MeshBank App](./meshbank)**: The actual offline microbanking application.
-3. **[Interactive Demo](https://bankify.dev/demo/meshbank)**: A browser-based sandbox with a guided walkthrough.
-
----
+## Development reference
 
 ## 🚀 Quick Start
 
@@ -95,24 +133,6 @@ meshbank/
 
 ---
 
-## 🔌 Raspberry Pi Hotspot Simulation
-
-To simulate the Pi environment on your laptop:
-
-1. **macOS**: Go to System Settings → General → Sharing → Internet Sharing. Share your connection from Ethernet/USB to Wi-Fi. Connect other devices to the hotspot.
-2. **Windows**: Settings → Network → Mobile Hotspot → Turn on. 
-3. Point connected devices to `http://<your-ip>:5000`
-
-For actual Raspberry Pi deployment:
-```bash
-# Install hostapd and dnsmasq for hotspot
-sudo apt install hostapd dnsmasq
-# Configure to create a "MeshBank" Wi-Fi network
-# Set Pi's IP to 192.168.4.1
-```
-
----
-
 ## 🧠 AI Features
 
 | Feature | How It Works |
@@ -121,14 +141,6 @@ sudo apt install hostapd dnsmasq
 | **Financial Insights** | Spending patterns, frequent recipients, cash flow analysis |
 | **Chat Assistant** | Intent-matching NLP with regex patterns — works fully offline |
 | **Balance Prediction** | Linear regression on daily net spending |
-
----
-
-## 🛠️ Hardware & CAD
-
-The Bankify ecosystem includes custom ruggedized hardware designed for Raspberry Pi deployment.
-- **3D CAD Model**: View the interactive 3D assembly directly on the [Bankify Landing Page](http://localhost:8000).
-- **Enclosure**: Solar-ready, impact-resistant design for industrial field deployment.
 
 ---
 
@@ -154,4 +166,4 @@ The Bankify ecosystem includes custom ruggedized hardware designed for Raspberry
 
 ## License
 
-MIT — Built for hackathon demonstration purposes.
+See repository licensing and third-party asset terms before reuse.
